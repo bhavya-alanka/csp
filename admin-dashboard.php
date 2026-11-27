@@ -243,8 +243,8 @@ body {
     background: #0d47a1;
     color: white;
     text-align: center;
-    padding: 20px;
-    margin-top: 50px;
+    padding: 12px;
+    margin-top: 30px;
 }
 
 @media (max-width: 900px) {
