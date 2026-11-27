@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | Government Hospital</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="top-header">
+        <div class="container">
+            <div class="logo-section">
+                <img src="images/logo.png" alt="Government Hospital Logo">
+
+                <div class="logo-text">
+                    <h1>Government Hospital</h1>
+                    <p>CARE • COMPASSION • SERVICE</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container nav-container">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="departments.html">Departments</a></li>
+                <li><a href="timings.html">OP Timings</a></li>
+                <li><a href="appointment.html">Book Appointment</a></li>
+                <li><a href="admin-login.html" class="active">Admin Login</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>ADMIN LOGIN</h1>
+                <p>Authorized Hospital Staff Only</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOGIN FORM -->
+    <section class="services">
+        <div class="container">
+
+            <div class="section-title">
+                <h2>Administrator Login</h2>
+                <p>Enter your credentials to access the dashboard.</p>
+            </div>
+            <form action="php/login.php" method="POST">
+
+    <input type="text"
+           name="username"
+           placeholder="Username"
+           required>
+
+    <input type="password"
+           name="password"
+           placeholder="Password"
+           required>
+
+    <button type="submit">Login</button>
+
+</form>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+
+                <h2>Government Hospital Information System</h2>
+                <p>Secure Admin Portal</p>
+
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+
+                <hr>
+
+                <p class="copyright">
+                    © 2026 Government Hospital. All Rights Reserved.
+                </p>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- PASSWORD VISIBILITY -->
+    <script>
+        function togglePassword() {
+            const password = document.getElementById("password");
+
+            password.type =
+                password.type === "password" ? "text" : "password";
+        }
+    </script>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
