@@ -12,28 +12,29 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
 
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 </head>
 
 <body>
 
-<!--================ TOP HEADER ================-->
+    <!--================ TOP HEADER ================-->
 
-<div class="top-header">
+    <div class="top-header">
 
-    <div class="container">
+        <div class="container">
 
-        <div class="logo-section">
+            <div class="logo-section">
 
-            <img src="images/logo.png" alt="Logo">
+                <img src="images/logo.png" alt="Logo">
 
-            <div class="logo-text">
+                <div class="logo-text">
 
-                <h1>Government Hospital</h1>
+                    <h1>Government Hospital</h1>
 
-                <p>Care • Compassion • Service</p>
+                    <p>Care • Compassion • Service</p>
+
+                </div>
 
             </div>
 
@@ -41,209 +42,275 @@
 
     </div>
 
-</div>
+    <!--================ NAVIGATION ================-->
 
-<!--================ NAVIGATION ================-->
+    <nav>
 
-<nav>
+        <div class="container nav-container">
 
-<div class="container nav-container">
+            <ul>
 
-<ul>
+                <li><a href="index.html">Home</a></li>
 
-<li><a href="index.html">Home</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
 
-<li><a href="doctors.html">Doctors</a></li>
+                <li><a href="departments.html" class="active">Departments</a></li>
 
-<li><a href="departments.html" class="active">Departments</a></li>
+                <li><a href="timings.html">OP Timings</a></li>
 
-<li><a href="timings.html">OP Timings</a></li>
+                <li><a href="appointment.html">Book Appointment</a></li>
 
-<li><a href="appointment.html">Appointment</a></li>
+                <li><a href="appointment-status.html">Track Status</a></li>
 
 <li><a href="contact.html">Contact</a></li>
 
-</ul>
+                <li><a href="admin-login.html">Admin Login</a></li>
 
+                <li><a href="telugu.html">తెలుగు</a></li>
+
+            </ul>
+
+        </div>
+
+    </nav>
+
+    <!--================ PAGE TITLE ================-->
+
+    <section class="hero">
+
+        <div class="container hero-content">
+
+            <h1>OUR DEPARTMENTS</h1>
+
+            <p>
+
+                Providing quality healthcare through specialized medical departments.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!--================ DEPARTMENTS ================-->
+
+    <section class="departments">
+
+        <div class="container">
+
+            <div class="filter-bar">
+    <div class="filter-input-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="department-search" class="filter-input" placeholder="Search department, doctor or service...">
+    </div>
 </div>
-
-</nav>
-
-<!--================ PAGE TITLE ================-->
-
-<section class="hero">
-
-<div class="container hero-content">
-
-<h1>OUR DEPARTMENTS</h1>
-
-<p>
-
-Providing quality healthcare through specialized medical departments.
-
-</p>
-
-</div>
-
-</section>
-
-<!--================ DEPARTMENTS ================-->
-
-<section class="departments">
-
-<div class="container">
 
 <div class="department-container">
 
-<!-- General Medicine -->
+                <!-- General Medicine -->
 
-<div class="department-card">
+                <a href="appointment.html?department=General%20Medicine&doctor=Dr.%20Balakrishna" class="card-link">
+                    <div class="department-card" id="general-medicine">
 
-<img src="images/general-medicine.jpg" alt="General Medicine">
+                        <img src="images/general-medicine.jpg" alt="General Medicine">
 
-<h3>General Medicine</h3>
+                        <h3>General Medicine</h3>
 
-<p>Doctor : Dr. Balakrishna</p>
+                        <p>Doctor : Dr. Balakrishna</p>
 
-<p>Treatment for fever, diabetes, BP and common illnesses.</p>
+                        <p>Treatment for fever, diabetes, BP and common illnesses.</p>
 
-<a href="appointment.html" class="btn blue">Book Appointment</a>
+                        <span class="btn blue">Book Appointment</span>
 
+                    </div>
+                </a>
+
+                <!-- Gynaecology -->
+
+                <a href="appointment.html?department=Gynaecology&doctor=Dr.%20Swarajalaxmi" class="card-link">
+                    <div class="department-card" id="gynaecology">
+
+                        <img src="images/gynecology.jpg" alt="Gynaecology">
+
+                        <h3>Gynaecology</h3>
+
+                        <p>Doctor : Dr. Swarajalaxmi</p>
+
+                        <p>Women's healthcare, pregnancy care and reproductive health.</p>
+
+                        <span class="btn green">Book Appointment</span>
+
+                    </div>
+                </a>
+
+                <!-- Surgery -->
+
+                <a href="appointment.html?department=General%20Surgery&doctor=Dr.%20Aiswaraya%20Rajalaxmi"
+                    class="card-link">
+                    <div class="department-card" id="general-surgery">
+
+                        <img src="images/surgery.jpg" alt="General Surgery">
+
+                        <h3>General Surgery</h3>
+
+                        <p>Doctor : Dr. Aiswaraya Rajalaxmi</p>
+
+                        <p>Minor and major surgical procedures with quality care.</p>
+
+                        <span class="btn cyan">Book Appointment</span>
+
+                    </div>
+                </a>
+
+                <!-- Dental -->
+
+                <a href="appointment.html?department=Dental&doctor=Dr.%20Jhansi" class="card-link">
+                    <div class="department-card" id="dental">
+
+                        <img src="images/dental.jpg" alt="Dental">
+
+                        <h3>Dental</h3>
+
+                        <p>Doctor : Dr. Jhansi</p>
+
+                        <p>Dental cleaning, fillings, tooth extraction and oral care.</p>
+
+                        <span class="btn navy">Book Appointment</span>
+
+                    </div>
+                </a>
+
+                <!-- Pediatrics -->
+
+                <a href="appointment.html?department=Pediatrics&doctor=Dr.%20Rameshnaidu" class="card-link">
+                    <div class="department-card" id="pediatrics">
+
+                        <img src="images/pediatrics.jpg" alt="Pediatrics">
+
+                        <h3>Pediatrics</h3>
+
+                        <p>Doctor : Dr. Rameshnaidu</p>
+
+                        <p>Healthcare services for infants, children and adolescents.</p>
+
+                        <span class="btn blue">Book Appointment</span>
+
+                    </div>
+                </a>
+
+                <!-- Anesthesia -->
+
+                <a href="appointment.html?department=Anesthesia&doctor=Dr.%20Sharath%20Chandra" class="card-link">
+                    <div class="department-card" id="anesthesia">
+
+                        <img src="images/anesthesia.jpg" alt="Anesthesia">
+
+                        <h3>Anesthesia</h3>
+
+                        <p>Doctor : Dr. Sharath Chandra</p>
+
+                        <p>Safe anesthesia support for surgeries and emergency care.</p>
+
+                        <span class="btn green">Book Appointment</span>
+
+                    </div>
+                </a>
+
+                <!-- NCD Clinic -->
+
+                <a href="appointment.html?department=NCD%20Clinic&doctor=Dr.%20Niharika%20Sri" class="card-link">
+                    <div class="department-card" id="ncd-clinic">
+
+                        <img src="images/ncd.jpg" alt="NCD Clinic">
+
+                        <h3>NCD Clinic</h3>
+
+                        <p>Doctor : Dr. Niharika Sri</p>
+
+                        <p>Care for diabetes, hypertension and other non-communicable diseases.</p>
+
+                        <span class="btn cyan">Book Appointment</span>
+
+                    </div>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!--================ FOOTER ================-->
+
+    
+<!--================ ABOUT THIS PAGE (INFO CARDS) ================-->
+<section class="services">
+<div class="container">
+<div class="section-title">
+    <h2>About Hospital Departments</h2>
+    <p>Integrated medical care across 7 specialized units</p>
 </div>
-
-<!-- Gynaecology -->
-
-<div class="department-card">
-
-<img src="images/gynecology.jpg" alt="Gynaecology">
-
-<h3>Gynaecology</h3>
-
-<p>Doctor : Dr. Swarajalaxmi</p>
-
-<p>Women's healthcare, pregnancy care and reproductive health.</p>
-
-<a href="appointment.html" class="btn green">Book Appointment</a>
-
+<div class="service-container">
+    <a href="doctors.html" class="card-link">
+        <div class="service-card">
+            <div class="service-icon blue"><i class="fa-solid fa-stethoscope"></i></div>
+            <div class="service-content">
+                <h3>Dedicated Unit Heads</h3>
+                <p>Every department is led by an experienced government medical officer providing specialized outpatient care.</p>
+            </div>
+        </div>
+    </a>
+    <a href="timings.html" class="card-link">
+        <div class="service-card">
+            <div class="service-icon cyan"><i class="fa-solid fa-notes-medical"></i></div>
+            <div class="service-content">
+                <h3>Diagnostics &amp; Pharmacy</h3>
+                <p>Routine blood tests, essential medicines, and NCD screening are coordinated directly through each OPD unit.</p>
+            </div>
+        </div>
+    </a>
+    <a href="contact.html" class="card-link">
+        <div class="service-card">
+            <div class="service-icon red"><i class="fa-solid fa-truck-medical"></i></div>
+            <div class="service-content">
+                <h3>24×7 Emergency Referral</h3>
+                <p>Critical cases from any specialty receive immediate stabilization and round-the-clock emergency support.</p>
+            </div>
+        </div>
+    </a>
 </div>
-
-<!-- Surgery -->
-
-<div class="department-card">
-
-<img src="images/surgery.jpg" alt="General Surgery">
-
-<h3>General Surgery</h3>
-
-<p>Doctor : Dr. Aiswaraya Rajalaxmi</p>
-
-<p>Minor and major surgical procedures with quality care.</p>
-
-<a href="appointment.html" class="btn cyan">Book Appointment</a>
-
 </div>
-
-<!-- Dental -->
-
-<div class="department-card">
-
-<img src="images/dental.jpg" alt="Dental">
-
-<h3>Dental</h3>
-
-<p>Doctor : Dr. Jhansi</p>
-
-<p>Dental cleaning, fillings, tooth extraction and oral care.</p>
-
-<a href="appointment.html" class="btn navy">Book Appointment</a>
-
-</div>
-
-<!-- Pediatrics -->
-
-<div class="department-card">
-
-<img src="images/pediatrics.jpg" alt="Pediatrics">
-
-<h3>Pediatrics</h3>
-
-<p>Doctor : Dr. Rameshnaidu</p>
-
-<p>Healthcare services for infants, children and adolescents.</p>
-
-<a href="appointment.html" class="btn blue">Book Appointment</a>
-
-</div>
-
-<!-- Anesthesia -->
-
-<div class="department-card">
-
-<img src="images/anesthesia.jpg" alt="Anesthesia">
-
-<h3>Anesthesia</h3>
-
-<p>Doctor : Dr. Sharath Chandra</p>
-
-<p>Safe anesthesia support for surgeries and emergency care.</p>
-
-<a href="appointment.html" class="btn green">Book Appointment</a>
-
-</div>
-
-<!-- NCD Clinic -->
-
-<div class="department-card">
-
-<img src="images/ncd.jpg" alt="NCD Clinic">
-
-<h3>NCD Clinic</h3>
-
-<p>Doctor : Dr. Niharika Sri</p>
-
-<p>Care for diabetes, hypertension and other non-communicable diseases.</p>
-
-<a href="appointment.html" class="btn cyan">Book Appointment</a>
-
-</div>
-
-</div>
-
-</div>
-
 </section>
-
-<!--================ FOOTER ================-->
 
 <footer>
 
-<div class="container">
+        <div class="container">
 
-<div class="footer-content">
+            <div class="footer-content">
 
-<h2>Government Hospital Information System</h2>
+                <h2>Government Hospital Information System</h2>
 
-<p>
+                <p>
 
-Providing quality healthcare with experienced doctors and advanced facilities.
+                    Providing quality healthcare with experienced doctors and advanced facilities.
 
-</p>
+                </p>
 
-<hr>
+                <hr>
 
-<p class="copyright">
+                <p class="copyright">
 
-© 2026 Government Hospital Information System. All Rights Reserved.
+                    © 2026 Government Hospital Information System. All Rights Reserved.
 
-</p>
+                </p>
 
-</div>
+            </div>
 
-</div>
+        </div>
 
-</footer>
+    </footer>
 
-<script src="js/script.js"></script>
+    <script src="js/script.js"></script>
 
 </body>
 

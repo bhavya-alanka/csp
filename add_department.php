@@ -56,31 +56,24 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             $sql = "INSERT INTO departments
                     (department_name, doctor_name, description, image)
-                    VALUES (?, ?, ?, ?)";
+                    VALUES ($1, $2, $3, $4)";
 
-            $stmt = mysqli_prepare($conn, $sql);
-
-            if (!$stmt) {
-                $message = "Database Error: " . mysqli_error($conn);
-            } else {
-
-                mysqli_stmt_bind_param(
-                    $stmt,
-                    "ssss",
+            $result = pg_query_params(
+                $conn,
+                $sql,
+                [
                     $department_name,
                     $doctor_name,
                     $description,
                     $image
-                );
+                ]
+            );
 
-                if (mysqli_stmt_execute($stmt)) {
-                    header("Location: manage_departments.php?success=added");
-                    exit();
-                } else {
-                    $message = "Error adding department: " . mysqli_stmt_error($stmt);
-                }
-
-                mysqli_stmt_close($stmt);
+            if ($result) {
+                header("Location: manage_departments.php?success=added");
+                exit();
+            } else {
+                $message = "Error adding department: " . pg_last_error($conn);
             }
         }
     }
@@ -108,8 +101,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #eef5ff;
-}
+    }
 
 .admin-header {
     background: #1565c0;
@@ -275,7 +267,7 @@ footer {
         <li><a href="manage_doctors.php">Doctors</a></li>
         <li><a href="manage_departments.php">Departments</a></li>
         <li><a href="manage_timings.php">Timings</a></li>
-        <li><a href="manage_appointments.php">Appointments</a></li>
+        <li><a href="manage_appointment.php">Appointments</a></li>
         <li><a href="manage_messages.php">Messages</a></li>
         <li><a href="php/logout.php">Logout</a></li>
     </ul>

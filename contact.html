@@ -3,333 +3,346 @@
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Contact Us | Government Hospital</title>
+    <title>Contact Us | Government Hospital</title>
 
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 </head>
 
 <body>
 
-<!--========== TOP HEADER ==========-->
+    <!--========== TOP HEADER ==========-->
 
-<div class="top-header">
+    <div class="top-header">
 
-<div class="container">
+        <div class="container">
 
-<div class="logo-section">
+            <div class="logo-section">
 
-<img src="images/logo.png" alt="Logo">
+                <img src="images/logo.png" alt="Logo">
 
-<div class="logo-text">
+                <div class="logo-text">
 
-<h1>Government Hospital</h1>
+                    <h1>Government Hospital</h1>
 
-<p>CARE • COMPASSION • SERVICE</p>
+                    <p>CARE • COMPASSION • SERVICE</p>
 
-</div>
+                </div>
 
-</div>
+            </div>
 
-</div>
+        </div>
 
-</div>
+    </div>
 
-<!--========== NAVIGATION ==========-->
+    <!--========== NAVIGATION ==========-->
 
-<nav>
+    <nav>
 
-<div class="container nav-container">
+        <div class="container nav-container">
 
-<ul>
+            <ul>
 
-<li><a href="index.html">Home</a></li>
+                <li><a href="index.html">Home</a></li>
 
-<li><a href="doctors.html">Doctors</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
 
-<li><a href="departments.html">Departments</a></li>
+                <li><a href="departments.html">Departments</a></li>
 
-<li><a href="timings.html">OP Timings</a></li>
+                <li><a href="timings.html">OP Timings</a></li>
 
-<li><a href="appointment.html">Book Appointment</a></li>
+                <li><a href="appointment.html">Book Appointment</a></li>
+
+                <li><a href="appointment-status.html">Track Status</a></li>
 
 <li><a href="contact.html" class="active">Contact</a></li>
 
-</ul>
+                <li><a href="admin-login.html">Admin Login</a></li>
 
-</div>
+                <li><a href="telugu.html">తెలుగు</a></li>
 
-</nav>
+            </ul>
 
-<!--========== HERO SECTION ==========-->
+        </div>
 
-<section class="hero">
+    </nav>
 
+    <!--========== HERO SECTION ==========-->
+
+    <section class="hero">
+
+        <div class="container">
+
+            <div class="hero-content">
+
+                <h1>CONTACT US</h1>
+
+                <p>
+
+                    Feel free to contact us for appointments and medical assistance.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!--========== CONTACT SECTION ==========-->
+
+    <section class="services">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <h2>Hospital Contact Details</h2>
+
+            </div>
+
+            <div class="contact-details">
+
+                <p>
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <strong>Address :</strong>
+
+                    Government Hospital,
+                    Main Road,
+                    Your City,
+                    India.
+
+                </p>
+
+                <p>
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    <strong>Emergency :</strong>
+
+                    108
+
+                </p>
+
+                <p>
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    <strong>Reception :</strong>
+
+                    +91 9876543210
+
+                </p>
+
+                <p>
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <strong>Email :</strong>
+
+                    info@govthospital.in
+
+                </p>
+
+                <p>
+
+                    <i class="fa-regular fa-clock"></i>
+
+                    <strong>Working Hours :</strong>
+
+                    Monday - Saturday
+
+                    09:00 AM - 06:00 PM
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!--========== CONTACT FORM ==========-->
+
+    <section class="contact-home">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <h2>Send Us a Message</h2>
+
+            </div>
+
+            <form class="appointment-form" action="php/contact.php" method="POST">
+
+                <div class="form-group">
+
+                    <label>Name</label>
+
+                    <input type="text" name="name" placeholder="Enter Your Name" required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Email</label>
+
+                    <input type="email" name="email" placeholder="Enter Email" required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Mobile</label>
+
+                    <input type="text" name="mobile" placeholder="Enter Mobile Number" required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Message</label>
+
+                    <textarea name="message" rows="5" placeholder="Enter Message" required></textarea>
+
+                </div>
+
+                <div class="form-buttons">
+
+                    <button type="submit" class="btn blue">
+
+                        Send Message
+
+                    </button>
+
+                    <button type="reset" class="btn red">
+
+                        Clear
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!--========== GOOGLE MAP ==========-->
+
+    <section class="services">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <h2 id="hospital-map">Hospital Location</h2>
+
+            </div>
+
+            <iframe src="https://www.google.com/maps?q=Government+Hospital&output=embed" width="100%" height="400"
+                style="border:0;border-radius:15px;" loading="lazy">
+
+            </iframe>
+
+        </div>
+
+    </section>
+
+    <!--========== FOOTER ==========-->
+
+    
+<!--================ ABOUT THIS PAGE (INFO CARDS) ================-->
+<section class="services" style="padding-top:0;">
 <div class="container">
-
-<div class="hero-content">
-
-<h1>CONTACT US</h1>
-
-<p>
-
-Feel free to contact us for appointments and medical assistance.
-
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-<!--========== CONTACT SECTION ==========-->
-
-<section class="services">
-
-<div class="container">
-
 <div class="section-title">
-
-<h2>Hospital Contact Details</h2>
-
+    <h2>Patient Support Channels</h2>
+    <p>Reach the right hospital desk quickly</p>
 </div>
-
-<div class="contact-details">
-
-<p>
-
-<i class="fa-solid fa-location-dot"></i>
-
-<strong>Address :</strong>
-
-Government Hospital,
-Main Road,
-Your City,
-India.
-
-</p>
-
-<p>
-
-<i class="fa-solid fa-phone"></i>
-
-<strong>Emergency :</strong>
-
-108
-
-</p>
-
-<p>
-
-<i class="fa-solid fa-phone"></i>
-
-<strong>Reception :</strong>
-
-+91 9876543210
-
-</p>
-
-<p>
-
-<i class="fa-solid fa-envelope"></i>
-
-<strong>Email :</strong>
-
-info@govthospital.in
-
-</p>
-
-<p>
-
-<i class="fa-regular fa-clock"></i>
-
-<strong>Working Hours :</strong>
-
-Monday - Saturday
-
-09:00 AM - 06:00 PM
-
-</p>
-
+<div class="service-container">
+    <a href="tel:108" class="card-link">
+        <div class="service-card">
+            <div class="service-icon red"><i class="fa-solid fa-truck-medical"></i></div>
+            <div class="service-content">
+                <h3>Emergency Helpline : 108</h3>
+                <p>Toll-free 24×7 ambulance and trauma dispatch for urgent and critical medical emergencies.</p>
+            </div>
+        </div>
+    </a>
+    <a href="appointment.html" class="card-link">
+        <div class="service-card">
+            <div class="service-icon blue"><i class="fa-solid fa-headset"></i></div>
+            <div class="service-content">
+                <h3>OPD Helpdesk</h3>
+                <p>Call +91 9876543210 during working hours (Mon–Sat, 9 AM–6 PM) or send an enquiry above.</p>
+            </div>
+        </div>
+    </a>
+    <a href="#hospital-map" class="card-link">
+        <div class="service-card">
+            <div class="service-icon green"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="service-content">
+                <h3>Campus &amp; Directions</h3>
+                <p>Located on Main Road with wheelchair access, emergency bay, and outpatient registration counters.</p>
+            </div>
+        </div>
+    </a>
 </div>
-
 </div>
-
 </section>
-
-<!--========== CONTACT FORM ==========-->
-
-<section class="contact-home">
-
-<div class="container">
-
-<div class="section-title">
-
-<h2>Send Us a Message</h2>
-
-</div>
-
-<form
-class="appointment-form"
-action="php/contact.php"
-method="POST">
-
-<div class="form-group">
-
-<label>Name</label>
-
-<input
-type="text"
-name="name"
-placeholder="Enter Your Name"
-required>
-
-</div>
-
-<div class="form-group">
-
-<label>Email</label>
-
-<input
-type="email"
-name="email"
-placeholder="Enter Email"
-required>
-
-</div>
-
-<div class="form-group">
-
-<label>Mobile</label>
-
-<input
-type="text"
-name="mobile"
-placeholder="Enter Mobile Number"
-required>
-
-</div>
-
-<div class="form-group">
-
-<label>Message</label>
-
-<textarea
-name="message"
-rows="5"
-placeholder="Enter Message"
-required></textarea>
-
-</div>
-
-<div class="form-buttons">
-
-<button
-type="submit"
-class="btn blue">
-
-Send Message
-
-</button>
-
-<button
-type="reset"
-class="btn red">
-
-Clear
-
-</button>
-
-</div>
-
-</form>
-
-</div>
-
-</section>
-
-<!--========== GOOGLE MAP ==========-->
-
-<section class="services">
-
-<div class="container">
-
-<div class="section-title">
-
-<h2>Hospital Location</h2>
-
-</div>
-
-<iframe
-
-src="https://www.google.com/maps?q=Government+Hospital&output=embed"
-
-width="100%"
-
-height="400"
-
-style="border:0;border-radius:15px;"
-
-loading="lazy">
-
-</iframe>
-
-</div>
-
-</section>
-
-<!--========== FOOTER ==========-->
 
 <footer>
 
-<div class="container">
+        <div class="container">
 
-<div class="footer-content">
+            <div class="footer-content">
 
-<h2>Government Hospital Information System</h2>
+                <h2>Government Hospital Information System</h2>
 
-<p>
+                <p>
 
-Providing Quality Healthcare Services With Compassion.
+                    Providing Quality Healthcare Services With Compassion.
 
-</p>
+                </p>
 
-<div class="social-icons">
+                <div class="social-icons">
 
-<a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
 
-<a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
 
-<a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
 
-<a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
 
-</div>
+                </div>
 
-<hr>
+                <hr>
 
-<p class="copyright">
+                <p class="copyright">
 
-© 2026 Government Hospital. All Rights Reserved.
+                    © 2026 Government Hospital. All Rights Reserved.
 
-</p>
+                </p>
 
-</div>
+            </div>
 
-</div>
+        </div>
 
-</footer>
+    </footer>
 
-<script src="js/script.js"></script>
+    <script src="js/script.js"></script>
 
 </body>
 

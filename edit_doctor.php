@@ -1,7 +1,13 @@
-
 <?php
 
+session_start();
+
 require_once __DIR__ . "/php/db.php";
+
+if (!isset($_SESSION["admin"])) {
+    header("Location: admin-login.html");
+    exit();
+}
 
 // Get doctor ID
 if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
@@ -12,30 +18,29 @@ $id = (int) $_GET['id'];
 $message = "";
 
 // Fetch existing doctor details
-$stmt = mysqli_prepare(
+$result = pg_query_params(
     $conn,
-    "SELECT * FROM doctors WHERE doctor_id = ?"
+    "SELECT * FROM doctors WHERE doctor_id = $1",
+    [$id]
 );
 
-mysqli_stmt_bind_param($stmt, "i", $id);
-mysqli_stmt_execute($stmt);
+if (!$result) {
+    die("Database query failed.");
+}
 
-$result = mysqli_stmt_get_result($stmt);
-$doctor = mysqli_fetch_assoc($result);
-
-mysqli_stmt_close($stmt);
+$doctor = pg_fetch_assoc($result);
 
 if (!$doctor) {
     die("Doctor not found");
 }
 
 // Update doctor details
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    $doctor_name = trim($_POST['doctor_name']);
-    $department = trim($_POST['department']);
-    $experience = trim($_POST['experience']);
-    $image = trim($_POST['image']);
+    $doctor_name = trim($_POST['doctor_name'] ?? '');
+    $department = trim($_POST['department'] ?? '');
+    $experience = trim($_POST['experience'] ?? '');
+    $image = trim($_POST['image'] ?? '');
     $status = $_POST['status'] ?? '';
 
     // Validate status
@@ -45,41 +50,26 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     } else {
 
-        $update = mysqli_prepare(
+        $update = pg_query_params(
             $conn,
             "UPDATE doctors
-             SET doctor_name = ?,
-                 department = ?,
-                 experience = ?,
-                 image = ?,
-                 status = ?
-             WHERE doctor_id = ?"
+             SET doctor_name = $1,
+                 department = $2,
+                 experience = $3,
+                 image = $4,
+                 status = $5
+             WHERE doctor_id = $6",
+            [$doctor_name, $department, $experience, $image, $status, $id]
         );
 
-        mysqli_stmt_bind_param(
-            $update,
-            "sssssi",
-            $doctor_name,
-            $department,
-            $experience,
-            $image,
-            $status,
-            $id
-        );
-
-        if (mysqli_stmt_execute($update)) {
-
-            mysqli_stmt_close($update);
+        if ($update) {
 
             header("Location: manage_doctors.php");
             exit();
 
         } else {
 
-            $message = "Error updating doctor details: "
-                     . mysqli_stmt_error($update);
-
-            mysqli_stmt_close($update);
+            $message = "Error updating doctor details: " . pg_last_error($conn);
         }
     }
 }
@@ -104,7 +94,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #eef5ff;
+    background: linear-gradient(180deg, rgba(8,32,74,0.38) 0%, rgba(13,71,161,0.28) 50%, rgba(8,32,74,0.40) 100%), url('images/hero-bg.jpg') center center / cover no-repeat fixed; min-height: 100vh;
 }
 
 .header {
@@ -179,14 +169,6 @@ button:hover {
     text-align: center;
 }
 
-.status-duty {
-    color: #198754;
-}
-
-.status-leave {
-    color: #dc3545;
-}
-
 </style>
 
 </head>
@@ -203,7 +185,7 @@ button:hover {
 
 <h2>Edit Doctor Details</h2>
 
-<?php if ($message != ""): ?>
+<?php if ($message !== ""): ?>
 
 <p class="error">
     <?php echo htmlspecialchars($message); ?>
@@ -255,13 +237,13 @@ button:hover {
     <select name="status" id="status" required>
 
         <option value="On Duty"
-            <?php echo (($doctor['status'] ?? 'On Duty') == 'On Duty')
+            <?php echo (($doctor['status'] ?? 'On Duty') === 'On Duty')
                 ? 'selected' : ''; ?>>
             On Duty
         </option>
 
         <option value="Leave"
-            <?php echo (($doctor['status'] ?? 'On Duty') == 'Leave')
+            <?php echo (($doctor['status'] ?? 'On Duty') === 'Leave')
                 ? 'selected' : ''; ?>>
             Leave
         </option>

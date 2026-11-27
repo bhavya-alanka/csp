@@ -1,4 +1,3 @@
-
 <?php
 
 require_once __DIR__ . "/php/db.php";
@@ -9,23 +8,17 @@ $password = "admin123";
 $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
 $sql = "INSERT INTO users (username, password, role)
-        VALUES (?, ?, 'admin')";
+        VALUES ($1, $2, 'admin')
+        ON CONFLICT (username) DO NOTHING";
 
-$stmt = mysqli_prepare($conn, $sql);
+$result = pg_query_params($conn, $sql, [$username, $hashedPassword]);
 
-if (!$stmt) {
-    die("Query Error: " . mysqli_error($conn));
-}
-
-mysqli_stmt_bind_param($stmt, "ss", $username, $hashedPassword);
-
-if (mysqli_stmt_execute($stmt)) {
+if ($result) {
     echo "Admin account created successfully!";
 } else {
-    echo "Error: " . mysqli_stmt_error($stmt);
+    echo "Error: " . pg_last_error($conn);
 }
 
-mysqli_stmt_close($stmt);
-mysqli_close($conn);
+pg_close($conn);
 
 ?>

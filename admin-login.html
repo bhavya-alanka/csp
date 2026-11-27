@@ -39,8 +39,11 @@
                 <li><a href="departments.html">Departments</a></li>
                 <li><a href="timings.html">OP Timings</a></li>
                 <li><a href="appointment.html">Book Appointment</a></li>
+                <li><a href="appointment-status.html">Track Status</a></li>
+
+<li><a href="contact.html">Contact</a></li>
                 <li><a href="admin-login.html" class="active">Admin Login</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li><a href="telugu.html">తెలుగు</a></li>
             </ul>
         </div>
     </nav>
@@ -63,21 +66,40 @@
                 <h2>Administrator Login</h2>
                 <p>Enter your credentials to access the dashboard.</p>
             </div>
-            <form action="php/login.php" method="POST">
 
-    <input type="text"
-           name="username"
-           placeholder="Username"
-           required>
+            <form action="php/login.php" method="POST" class="appointment-form">
 
-    <input type="password"
-           name="password"
-           placeholder="Password"
-           required>
+                <div id="login-error" style="display:none;background:#ffebee;color:#c62828;padding:12px;border-radius:8px;margin-bottom:20px;text-align:center;font-weight:600;">
+                    Invalid username or password. Please try again.
+                </div>
 
-    <button type="submit">Login</button>
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text"
+                           id="username"
+                           name="username"
+                           placeholder="Username"
+                           required>
+                </div>
 
-</form>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Password"
+                           required>
+                    <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:400;cursor:pointer;">
+                        <input type="checkbox" onclick="togglePassword()" style="width:auto;">
+                        <span>Show Password</span>
+                    </label>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn blue">Login</button>
+                </div>
+
+            </form>
 
         </div>
     </section>
@@ -107,13 +129,19 @@
         </div>
     </footer>
 
-    <!-- PASSWORD VISIBILITY -->
+    <!-- PASSWORD VISIBILITY & ERROR MESSAGE -->
     <script>
         function togglePassword() {
             const password = document.getElementById("password");
+            if (password) {
+                password.type = password.type === "password" ? "text" : "password";
+            }
+        }
 
-            password.type =
-                password.type === "password" ? "text" : "password";
+        const loginParams = new URLSearchParams(window.location.search);
+        if (loginParams.get("error") === "invalid") {
+            const err = document.getElementById("login-error");
+            if (err) err.style.display = "block";
         }
     </script>
 

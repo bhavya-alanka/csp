@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="te">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>అపాయింట్మెంట్ బుకింగ్ | ప్రభుత్వ ఆసుపత్రి</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="top-header">
+    <div class="container">
+        <div class="logo-section">
+            <img src="images/logo.png" alt="Logo">
+            <div class="logo-text">
+                <h1>ప్రభుత్వ ఆసుపత్రి</h1>
+                <p>సేవ • కరుణ • ఆరోగ్యం</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<nav>
+    <div class="container nav-container">
+        <ul>
+            <li><a href="telugu.html">హోమ్</a></li>
+            <li><a href="telugu-doctors.html">వైద్యులు</a></li>
+            <li><a href="telugu-departments.html">విభాగాలు</a></li>
+            <li><a href="telugu-timings.html">ఓపీ సమయాలు</a></li>
+            <li><a href="telugu-appointment.html" class="active">అపాయింట్మెంట్</a></li>
+            <li><a href="index.html">English</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>అపాయింట్మెంట్ బుక్ చేసుకోండి</h1>
+            <p>మీ వివరాలను నమోదు చేసి ఆన్‌లైన్ అపాయింట్మెంట్ పొందండి</p>
+        </div>
+    </div>
+</section>
+
+<section class="services">
+<div class="container">
+
+<div class="section-title">
+    <h2>అపాయింట్మెంట్ ఫారం</h2>
+</div>
+
+<form action="php/appointment.php" method="POST" class="appointment-form" onsubmit="return validateAppointment()">
+
+<div class="form-group">
+    <label>రోగి పేరు</label>
+    <input type="text" id="name" name="name" placeholder="పూర్తి పేరు నమోదు చేయండి" required>
+</div>
+
+<div class="form-group">
+    <label>వయస్సు</label>
+    <input type="number" name="age" min="0" placeholder="వయస్సు నమోదు చేయండి" required>
+</div>
+
+<div class="form-group">
+    <label>లింగం</label>
+    <select name="gender">
+        <option value="Male">పురుషుడు (Male)</option>
+        <option value="Female">స్త్రీ (Female)</option>
+        <option value="Other">ఇతరులు (Other)</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>మొబైల్ నంబర్</label>
+    <input type="tel" id="mobile" name="mobile" maxlength="10" placeholder="10 అంకెల మొబైల్ నంబర్" required>
+</div>
+
+<div class="form-group">
+    <label>చిరునామా</label>
+    <textarea name="address" rows="4" placeholder="చిరునామా నమోదు చేయండి"></textarea>
+</div>
+
+<div class="form-group">
+    <label>విభాగం</label>
+    <select name="department">
+        <option value="General Medicine">General Medicine (సాధారణ వైద్యం)</option>
+        <option value="Gynaecology">Gynaecology (గైనకాలజీ)</option>
+        <option value="General Surgery">General Surgery (జనరల్ సర్జరీ)</option>
+        <option value="Dental">Dental (దంత వైద్యం)</option>
+        <option value="Pediatrics">Pediatrics (శిశు వైద్యం)</option>
+        <option value="Anesthesia">Anesthesia (అనస్థీషియా)</option>
+        <option value="NCD Clinic">NCD Clinic (NCD క్లినిక్)</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>వైద్యులు</label>
+    <select name="doctor">
+        <option value="Dr. Balakrishna">Dr. Balakrishna (డా. బాలకృష్ణ)</option>
+        <option value="Dr. Swarajalaxmi">Dr. Swarajalaxmi (డా. స్వరాజలక్ష్మి)</option>
+        <option value="Dr. Aiswaraya Rajalaxmi">Dr. Aiswaraya Rajalaxmi (డా. ఐశ్వర్య రాజలక్ష్మి)</option>
+        <option value="Dr. Jhansi">Dr. Jhansi (డా. ఝాన్సీ)</option>
+        <option value="Dr. Rameshnaidu">Dr. Rameshnaidu (డా. రమేష్ నాయుడు)</option>
+        <option value="Dr. Sharath Chandra">Dr. Sharath Chandra (డా. శరత్ చంద్ర)</option>
+        <option value="Dr. Niharika Sri">Dr. Niharika Sri (డా. నిహారిక శ్రీ)</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>అపాయింట్మెంట్ తేదీ</label>
+    <input type="date" name="date" required>
+</div>
+
+<div class="form-group">
+    <label>అపాయింట్మెంట్ సమయం</label>
+    <input type="time" name="time" required>
+</div>
+
+<div class="form-buttons">
+    <button type="submit" class="btn blue">బుక్ చేయండి</button>
+    <button type="reset" class="btn red">క్లియర్ చేయండి</button>
+</div>
+
+</form>
+
+</div>
+</section>
+
+
+<section class="services" style="padding-top:0;">
+<div class="container">
+<div class="section-title">
+    <h2>అపాయింట్మెంట్ బుకింగ్ వివరాలు</h2>
+    <p>సులభమైన 3 దశల్లో మీ వైద్య సంప్రదింపు బుక్ చేసుకోండి</p>
+</div>
+<div class="service-container">
+    <a href="telugu-doctors.html" class="card-link">
+        <div class="service-card">
+            <div class="service-icon blue"><i class="fa-solid fa-user-doctor"></i></div>
+            <div class="service-content">
+                <h3>విభాగం &amp; వైద్యుల ఎంపిక</h3>
+                <p>విభాగాన్ని ఎంచుకున్న వెంటనే సంబంధిత వైద్యులు ఆటోమేటిక్‌గా ఎంపిక అవుతారు.</p>
+            </div>
+        </div>
+    </a>
+    <a href="telugu-timings.html" class="card-link">
+        <div class="service-card">
+            <div class="service-icon green"><i class="fa-solid fa-file-invoice"></i></div>
+            <div class="service-content">
+                <h3>బుకింగ్ స్లిప్</h3>
+                <p>సమర్పించిన తర్వాత #GH రిఫరెన్స్ నంబర్‌తో ప్రింట్ చేయగల రసీదు వస్తుంది.</p>
+            </div>
+        </div>
+    </a>
+    <a href="appointment-status.html" class="card-link">
+        <div class="service-card">
+            <div class="service-icon cyan"><i class="fa-solid fa-magnifying-glass"></i></div>
+            <div class="service-content">
+                <h3>స్థితి తనిఖీ</h3>
+                <p>మీ మొబైల్ నంబర్ లేదా బుకింగ్ ఐడితో అపాయింట్మెంట్ స్థితిని తనిఖీ చేయవచ్చు.</p>
+            </div>
+        </div>
+    </a>
+</div>
+</div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <h2>ప్రభుత్వ ఆసుపత్రి సమాచార వ్యవస్థ</h2>
+            <p>అనుభవజ్ఞులైన వైద్యులు మరియు ఆధునిక సౌకర్యాలతో నాణ్యమైన వైద్య సేవలు.</p>
+            <hr>
+            <p class="copyright">© 2026 Government Hospital Information System. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script src="js/validation.js"></script>
+
+</body>
+
+</html>

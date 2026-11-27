@@ -1,6 +1,13 @@
-
 <?php
+
+session_start();
+
 require_once __DIR__ . "/php/db.php";
+
+if (!isset($_SESSION["admin"])) {
+    header("Location: admin-login.html");
+    exit();
+}
 
 // Get department ID
 if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
@@ -12,58 +19,48 @@ $id = (int) $_GET['id'];
 $message = "";
 
 // Fetch existing department details
-$stmt = mysqli_prepare($conn,
-    "SELECT * FROM departments WHERE department_id = ?"
+$result = pg_query_params(
+    $conn,
+    "SELECT * FROM departments WHERE department_id = $1",
+    [$id]
 );
 
-mysqli_stmt_bind_param($stmt, "i", $id);
-mysqli_stmt_execute($stmt);
+if (!$result) {
+    die("Database query failed.");
+}
 
-$result = mysqli_stmt_get_result($stmt);
-$department = mysqli_fetch_assoc($result);
-
-mysqli_stmt_close($stmt);
+$department = pg_fetch_assoc($result);
 
 if (!$department) {
     die("Department not found");
 }
 
 // Update department details
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    $department_name = trim($_POST['department_name']);
-    $doctor_name = trim($_POST['doctor_name']);
-    $description = trim($_POST['description']);
-    $image = trim($_POST['image']);
+    $department_name = trim($_POST['department_name'] ?? '');
+    $doctor_name = trim($_POST['doctor_name'] ?? '');
+    $description = trim($_POST['description'] ?? '');
+    $image = trim($_POST['image'] ?? '');
 
-    $update = mysqli_prepare($conn,
+    $update = pg_query_params(
+        $conn,
         "UPDATE departments
-         SET department_name = ?,
-             doctor_name = ?,
-             description = ?,
-             image = ?
-         WHERE department_id = ?"
+         SET department_name = $1,
+             doctor_name = $2,
+             description = $3,
+             image = $4
+         WHERE department_id = $5",
+        [$department_name, $doctor_name, $description, $image, $id]
     );
 
-    mysqli_stmt_bind_param(
-        $update,
-        "ssssi",
-        $department_name,
-        $doctor_name,
-        $description,
-        $image,
-        $id
-    );
+    if ($update) {
 
-    if (mysqli_stmt_execute($update)) {
-
-        mysqli_stmt_close($update);
         header("Location: manage_departments.php");
         exit();
 
     } else {
-        $message = "Error updating department details.";
-        mysqli_stmt_close($update);
+        $message = "Error updating department details: " . pg_last_error($conn);
     }
 }
 ?>
@@ -82,7 +79,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #eef5ff;
+    background: linear-gradient(180deg, rgba(8,32,74,0.38) 0%, rgba(13,71,161,0.28) 50%, rgba(8,32,74,0.40) 100%), url('images/hero-bg.jpg') center center / cover no-repeat fixed; min-height: 100vh;
 }
 
 .header {
@@ -169,7 +166,7 @@ button:hover {
 
 <h2>Edit Department Details</h2>
 
-<?php if ($message != ""): ?>
+<?php if ($message !== ""): ?>
 <p class="error"><?php echo htmlspecialchars($message); ?></p>
 <?php endif; ?>
 
@@ -177,22 +174,22 @@ button:hover {
 
 <label>Department Name</label>
 <input type="text" name="department_name"
-value="<?php echo htmlspecialchars($department['department_name']); ?>"
+value="<?php echo htmlspecialchars($department['department_name'] ?? ''); ?>"
 required>
 
 <label>Doctor Name</label>
 <input type="text" name="doctor_name"
-value="<?php echo htmlspecialchars($department['doctor_name']); ?>"
+value="<?php echo htmlspecialchars($department['doctor_name'] ?? ''); ?>"
 required>
 
 <label>Description</label>
 <textarea name="description" required><?php
-echo htmlspecialchars($department['description']);
+echo htmlspecialchars($department['description'] ?? '');
 ?></textarea>
 
 <label>Department Image Filename</label>
 <input type="text" name="image"
-value="<?php echo htmlspecialchars($department['image']); ?>">
+value="<?php echo htmlspecialchars($department['image'] ?? ''); ?>">
 
 <button type="submit">Update Department</button>
 

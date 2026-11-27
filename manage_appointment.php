@@ -28,7 +28,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['update_status'])) {
         );
 
         if ($result) {
-            header("Location: manage_appointments.php");
+            header("Location: manage_appointment.php");
             exit();
         }
 
@@ -36,11 +36,40 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['update_status'])) {
     }
 }
 
-// Fetch appointments
-$result = pg_query(
-    $conn,
-    "SELECT * FROM appointments ORDER BY appointment_id DESC"
-);
+// Filter & search appointments
+$search = trim($_GET['search'] ?? '');
+$filterStatus = trim($_GET['status'] ?? 'All');
+$allowedStatuses = ['All', 'Pending', 'Accepted', 'Rejected'];
+if (!in_array($filterStatus, $allowedStatuses, true)) {
+    $filterStatus = 'All';
+}
+
+$conditions = [];
+$params = [];
+$paramIndex = 1;
+
+if ($filterStatus !== 'All') {
+    $conditions[] = "status = $" . $paramIndex;
+    $params[] = $filterStatus;
+    $paramIndex++;
+}
+
+if ($search !== '') {
+    $likeParam = '$' . $paramIndex;
+    $conditions[] = "(name ILIKE $likeParam OR mobile ILIKE $likeParam OR department ILIKE $likeParam OR doctor ILIKE $likeParam)";
+    $params[] = '%' . $search . '%';
+    $paramIndex++;
+}
+
+$sql = "SELECT * FROM appointments";
+if (!empty($conditions)) {
+    $sql .= " WHERE " . implode(" AND ", $conditions);
+}
+$sql .= " ORDER BY appointment_id DESC";
+
+$result = empty($params)
+    ? pg_query($conn, $sql)
+    : pg_query_params($conn, $sql, $params);
 
 if (!$result) {
     die("Appointment query failed.");
@@ -69,7 +98,6 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #eef5ff;
 }
 
 .admin-header {
@@ -115,9 +143,48 @@ body {
     overflow-x: auto;
 }
 
-.container h2 {
-    color: #0d47a1;
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
     margin-bottom: 20px;
+}
+
+.toolbar h2 {
+    color: #0d47a1;
+    margin: 0;
+}
+
+.filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.filter-controls input,
+.filter-controls select {
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.filter-controls button,
+.print-btn {
+    background: #1565c0;
+    color: #fff;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.print-btn {
+    background: #2e7d32;
 }
 
 table {
@@ -214,6 +281,10 @@ footer {
     padding: 15px;
 }
 
+@media print {
+    .admin-nav, .filter-controls, .action-form, footer { display: none !important; }
+}
+
 @media(max-width: 768px) {
 
     .admin-header {
@@ -243,7 +314,7 @@ footer {
         Government Hospital Admin
     </h1>
 
-    <div>Welcome Admin</div>
+    <div>Welcome <?php echo htmlspecialchars($_SESSION["admin"]); ?></div>
 
 </div>
 
@@ -277,10 +348,25 @@ footer {
 
 <div class="container">
 
-<h2>
-    <i class="fa-solid fa-calendar-days"></i>
-    Appointment Management
-</h2>
+<div class="toolbar">
+    <h2>
+        <i class="fa-solid fa-calendar-days"></i>
+        Appointment Management
+    </h2>
+
+    <form method="GET" class="filter-controls">
+        <input type="text" name="search" placeholder="Search patient, mobile, doctor..." value="<?php echo htmlspecialchars($search); ?>">
+        <select name="status">
+            <?php foreach ($allowedStatuses as $st): ?>
+                <option value="<?php echo htmlspecialchars($st); ?>" <?php echo ($filterStatus === $st) ? 'selected' : ''; ?>>
+                    <?php echo htmlspecialchars($st); ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+        <button type="submit"><i class="fa-solid fa-filter"></i> Filter</button>
+        <button type="button" class="print-btn" onclick="window.print()"><i class="fa-solid fa-print"></i> Print</button>
+    </form>
+</div>
 
 <table>
 
@@ -313,7 +399,7 @@ if (pg_num_rows($result) > 0) {
 <tr>
 
     <td>
-        <?php echo htmlspecialchars($row['appointment_id']); ?>
+        #GH-<?php echo htmlspecialchars((string)$row['appointment_id']); ?>
     </td>
 
     <td>
@@ -385,6 +471,14 @@ if (pg_num_rows($result) > 0) {
             </button>
 
             <input type="hidden" name="status" value="">
+
+            <a href="delete_appointment.php?id=<?php echo urlencode((string)$row['appointment_id']); ?>"
+               class="reject-btn"
+               style="text-decoration:none;display:inline-block;"
+               onclick="return confirm('Delete this appointment?')">
+                <i class="fa-solid fa-trash"></i>
+                Delete
+            </a>
 
         </form>
 

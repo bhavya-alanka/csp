@@ -40,7 +40,6 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
 body {
     margin: 0;
-    background: #eef5ff;
     font-family: Arial, sans-serif;
 }
 
@@ -288,6 +287,6 @@ footer {
 </html>
 
 <?php
-mysqli_free_result($result);
-mysqli_close($conn);
+pg_free_result($result);
+pg_close($conn);
 ?>

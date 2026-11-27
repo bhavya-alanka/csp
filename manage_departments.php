@@ -37,7 +37,6 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
 body{
     margin:0;
-    background:#eef5ff;
     font-family:Arial,sans-serif;
 }
 
@@ -250,7 +249,7 @@ Welcome Admin
 
 <li><a href="manage_timings.php">Timings</a></li>
 
-<li><a href="manage_appointments.php">Appointments</a></li>
+<li><a href="manage_appointment.php">Appointments</a></li>
 
 <li><a href="manage_messages.php">Messages</a></li>
 
@@ -292,7 +291,7 @@ Welcome Admin
 
 <?php
 
-$result=mysqli_query($conn,"SELECT * FROM departments");
+// Uses PostgreSQL query from above
 
 while($row=pg_fetch_assoc($result))
 {
@@ -305,7 +304,7 @@ while($row=pg_fetch_assoc($result))
 
 <td>
 
-<img src="images/<?php echo $row['image']; ?>"
+<img src="<?php $img = trim((string)($row['image'] ?? '')); echo htmlspecialchars(($img === '') ? 'images/logo.png' : ((strpos($img, 'uploads/') === 0 || strpos($img, 'images/') === 0 || strpos($img, '/') === 0) ? $img : 'images/' . $img)); ?>"
 
 class="department-img">
 
@@ -324,7 +323,7 @@ class="edit-btn">
 <i class="fa-solid fa-pen-to-square"></i> Edit
 </a>
 
-<a href="#"
+<a href="delete_department.php?id=<?php echo urlencode((string)$row['department_id']); ?>"
 
 class="delete-btn"
 

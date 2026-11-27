@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 
@@ -16,8 +15,6 @@ $admin = htmlspecialchars(
     "UTF-8"
 );
 
-// Show database errors during development
-mysqli_report(MYSQLI_REPORT_OFF);
 $dbError = "";
 
 // Count records from permitted tables
@@ -35,18 +32,18 @@ function getCount($conn, $table, &$dbError)
         return 0;
     }
 
-    $sql = "SELECT COUNT(*) AS total FROM `$table`";
-    $result = mysqli_query($conn, $sql);
+    $sql = "SELECT COUNT(*) AS total FROM " . $table;
+    $result = pg_query($conn, $sql);
 
     if ($result === false) {
         $dbError = "Unable to count records in "
-                 . $table . ": " . mysqli_error($conn);
+                 . $table . ": " . pg_last_error($conn);
         error_log($dbError);
         return 0;
     }
 
-    $row = mysqli_fetch_assoc($result);
-    mysqli_free_result($result);
+    $row = pg_fetch_assoc($result);
+    pg_free_result($result);
 
     return (int) ($row["total"] ?? 0);
 }
@@ -79,7 +76,6 @@ $totalMessages = getCount($conn, "contact_messages", $dbError);
 
 body {
     font-family: Arial, sans-serif;
-    background: #f4f7fc;
     color: #333;
 }
 
@@ -151,6 +147,14 @@ body {
     gap: 18px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.06);
     border-left: 5px solid #1565c0;
+    transition: 0.3s;
+    height: 100%;
+    cursor: pointer;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 18px rgba(0,0,0,0.12);
 }
 
 .stat-icon {
@@ -196,6 +200,7 @@ body {
     text-align: center;
     box-shadow: 0 2px 10px rgba(0,0,0,0.06);
     transition: 0.3s;
+    height: 100%;
 }
 
 .management-card:hover {
@@ -305,6 +310,7 @@ body {
 
     <section class="stats-grid">
 
+        <a href="manage_doctors.php" class="card-link">
         <div class="stat-card">
             <div class="stat-icon"><i class="fas fa-user-md"></i></div>
             <div class="stat-info">
@@ -312,7 +318,9 @@ body {
                 <p>Total Doctors</p>
             </div>
         </div>
+        </a>
 
+        <a href="manage_departments.php" class="card-link">
         <div class="stat-card">
             <div class="stat-icon"><i class="fas fa-hospital-user"></i></div>
             <div class="stat-info">
@@ -320,7 +328,9 @@ body {
                 <p>Total Departments</p>
             </div>
         </div>
+        </a>
 
+        <a href="manage_appointment.php" class="card-link">
         <div class="stat-card">
             <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
             <div class="stat-info">
@@ -328,7 +338,9 @@ body {
                 <p>Total Appointments</p>
             </div>
         </div>
+        </a>
 
+        <a href="manage_messages.php" class="card-link">
         <div class="stat-card">
             <div class="stat-icon"><i class="fas fa-envelope"></i></div>
             <div class="stat-info">
@@ -336,6 +348,7 @@ body {
                 <p>Total Messages</p>
             </div>
         </div>
+        </a>
 
     </section>
 
@@ -343,47 +356,59 @@ body {
 
     <section class="management-grid">
 
+        <a href="manage_doctors.php" class="card-link">
         <div class="management-card">
             <i class="fas fa-user-doctor"></i>
             <h3>Manage Doctors</h3>
             <p>Add, edit, delete and update doctor information.</p>
-            <a href="manage_doctors.php" class="manage-btn">Manage Doctors</a>
+            <span class="manage-btn">Manage Doctors</span>
         </div>
+        </a>
 
+        <a href="manage_departments.php" class="card-link">
         <div class="management-card">
             <i class="fas fa-building"></i>
             <h3>Manage Departments</h3>
             <p>Manage hospital departments and their details.</p>
-            <a href="manage_departments.php" class="manage-btn">Manage Departments</a>
+            <span class="manage-btn">Manage Departments</span>
         </div>
+        </a>
 
+        <a href="manage_appointment.php" class="card-link">
         <div class="management-card">
             <i class="fas fa-calendar-alt"></i>
             <h3>Manage Appointments</h3>
             <p>View and manage patient appointment requests.</p>
-            <a href="manage_appointment.php" class="manage-btn">Manage Appointments</a>
+            <span class="manage-btn">Manage Appointments</span>
         </div>
+        </a>
 
+        <a href="manage_messages.php" class="card-link">
         <div class="management-card">
             <i class="fas fa-comments"></i>
             <h3>Manage Messages</h3>
             <p>View and respond to patient enquiries.</p>
-            <a href="manage_messages.php" class="manage-btn">Manage Messages</a>
+            <span class="manage-btn">Manage Messages</span>
         </div>
+        </a>
 
+        <a href="manage_timings.php" class="card-link">
         <div class="management-card">
             <i class="fas fa-clock"></i>
             <h3>Manage OP Timings</h3>
             <p>Update hospital OPD timings and schedules.</p>
-            <a href="manage_timings.php" class="manage-btn">Manage Timings</a>
+            <span class="manage-btn">Manage Timings</span>
         </div>
+        </a>
 
+        <a href="add_doctor.php" class="card-link">
         <div class="management-card">
             <i class="fas fa-user-plus"></i>
             <h3>Add New Doctor</h3>
             <p>Add a new doctor to the hospital information system.</p>
-            <a href="add_doctor.php" class="manage-btn">Add Doctor</a>
+            <span class="manage-btn">Add Doctor</span>
         </div>
+        </a>
 
     </section>
 

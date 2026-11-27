@@ -5,150 +5,177 @@
 
 <meta charset="UTF-8">
 
-<title>వైద్యుల జాబితా</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>వైద్యుల జాబితా | ప్రభుత్వ ఆసుపత్రి</title>
 
 <link rel="stylesheet" href="css/style.css">
-
-<style>
-
-body{
-    background:#f4f8fc;
-    font-family:Arial,sans-serif;
-}
-
-.container{
-    width:90%;
-    margin:40px auto;
-}
-
-h1{
-    color:#1565c0;
-    text-align:center;
-}
-
-.doctor-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:25px;
-    margin-top:40px;
-}
-
-.doctor-card{
-    background:white;
-    border-radius:15px;
-    text-align:center;
-    padding:20px;
-    box-shadow:0 5px 15px rgba(0,0,0,.15);
-}
-
-.doctor-card img{
-    width:140px;
-    height:140px;
-    border-radius:50%;
-    object-fit:cover;
-}
-
-.doctor-card h3{
-    color:#1565c0;
-}
-
-.back{
-    display:inline-block;
-    margin:30px;
-    padding:10px 20px;
-    background:#1565c0;
-    color:white;
-    text-decoration:none;
-    border-radius:5px;
-}
-
-</style>
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 </head>
 
 <body>
 
-<a href="telugu.html" class="back">← వెనుకకు</a>
+<div class="top-header">
+    <div class="container">
+        <div class="logo-section">
+            <img src="images/logo.png" alt="Logo">
+            <div class="logo-text">
+                <h1>ప్రభుత్వ ఆసుపత్రి</h1>
+                <p>సేవ • కరుణ • ఆరోగ్యం</p>
+            </div>
+        </div>
+    </div>
+</div>
 
+<nav>
+    <div class="container nav-container">
+        <ul>
+            <li><a href="telugu.html">హోమ్</a></li>
+            <li><a href="telugu-doctors.html" class="active">వైద్యులు</a></li>
+            <li><a href="telugu-departments.html">విభాగాలు</a></li>
+            <li><a href="telugu-timings.html">ఓపీ సమయాలు</a></li>
+            <li><a href="telugu-appointment.html">అపాయింట్మెంట్</a></li>
+            <li><a href="index.html">English</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>వైద్యుల జాబితా</h1>
+            <p>అనుభవజ్ఞులైన మా ఆసుపత్రి వైద్య నిపుణులు</p>
+        </div>
+    </div>
+</section>
+
+<section class="doctors">
 <div class="container">
 
-<h1>వైద్యుల జాబితా</h1>
+<div class="doctor-container">
 
-<div class="doctor-grid">
-
+<a href="telugu-appointment.html?doctor=Dr.%20Balakrishna&department=General%20Medicine" class="card-link">
 <div class="doctor-card">
-
-<img src="images/doctor1.jpg">
-
-<h3>డా. బాలకృష్ణ</h3>
-
-<p>సాధారణ వైద్యం</p>
-
+    <img src="images/doctor1.jpg" alt="డా. బాలకృష్ణ">
+    <h3>డా. బాలకృష్ణ</h3>
+    <p><strong>విభాగం:</strong> సాధారణ వైద్యం</p>
+    <span class="btn blue">అపాయింట్మెంట్ బుక్ చేయండి</span>
 </div>
+</a>
 
+<a href="telugu-appointment.html?doctor=Dr.%20Swarajalaxmi&department=Gynaecology" class="card-link">
 <div class="doctor-card">
-
-<img src="images/doctor2.jpg">
-
-<h3>డా. స్వరాజలక్ష్మి</h3>
-
-<p>గైనకాలజీ</p>
-
+    <img src="images/doctor2.jpg" alt="డా. స్వరాజలక్ష్మి">
+    <h3>డా. స్వరాజలక్ష్మి</h3>
+    <p><strong>విభాగం:</strong> గైనకాలజీ</p>
+    <span class="btn green">అపాయింట్మెంట్ బుక్ చేయండి</span>
 </div>
+</a>
 
+<a href="telugu-appointment.html?doctor=Dr.%20Aiswaraya%20Rajalaxmi&department=General%20Surgery" class="card-link">
 <div class="doctor-card">
-
-<img src="images/doctor3.jpg">
-
-<h3>డా. ఐశ్వర్య రాజలక్ష్మి</h3>
-
-<p>సర్జరీ</p>
-
+    <img src="images/doctor3.jpg" alt="డా. ఐశ్వర్య రాజలక్ష్మి">
+    <h3>డా. ఐశ్వర్య రాజలక్ష్మి</h3>
+    <p><strong>విభాగం:</strong> సర్జరీ</p>
+    <span class="btn cyan">అపాయింట్మెంట్ బుక్ చేయండి</span>
 </div>
+</a>
 
+<a href="telugu-appointment.html?doctor=Dr.%20Jhansi&department=Dental" class="card-link">
 <div class="doctor-card">
-
-<img src="images/doctor4.jpg">
-
-<h3>డా. ఝాన్సీ</h3>
-
-<p>దంత వైద్యం</p>
-
+    <img src="images/doctor4.jpg" alt="డా. ఝాన్సీ">
+    <h3>డా. ఝాన్సీ</h3>
+    <p><strong>విభాగం:</strong> దంత వైద్యం</p>
+    <span class="btn navy">అపాయింట్మెంట్ బుక్ చేయండి</span>
 </div>
+</a>
 
+<a href="telugu-appointment.html?doctor=Dr.%20Rameshnaidu&department=Pediatrics" class="card-link">
 <div class="doctor-card">
-
-<img src="images/doctor5.jpg">
-
-<h3>డా. రమేష్ నాయుడు</h3>
-
-<p>శిశు వైద్యం</p>
-
+    <img src="images/doctor5.jpg" alt="డా. రమేష్ నాయుడు">
+    <h3>డా. రమేష్ నాయుడు</h3>
+    <p><strong>విభాగం:</strong> శిశు వైద్యం</p>
+    <span class="btn blue">అపాయింట్మెంట్ బుక్ చేయండి</span>
 </div>
+</a>
 
+<a href="telugu-appointment.html?doctor=Dr.%20Sharath%20Chandra&department=Anesthesia" class="card-link">
 <div class="doctor-card">
-
-<img src="images/doctor6.jpg">
-
-<h3>డా. శరత్ చంద్ర</h3>
-
-<p>అనస్థీషియా</p>
-
+    <img src="images/doctor6.jpg" alt="డా. శరత్ చంద్ర">
+    <h3>డా. శరత్ చంద్ర</h3>
+    <p><strong>విభాగం:</strong> అనస్థీషియా</p>
+    <span class="btn green">అపాయింట్మెంట్ బుక్ చేయండి</span>
 </div>
+</a>
 
+<a href="telugu-appointment.html?doctor=Dr.%20Niharika%20Sri&department=NCD%20Clinic" class="card-link">
 <div class="doctor-card">
-
-<img src="images/doctor7.jpg">
-
-<h3>డా. నిహారిక శ్రీ</h3>
-
-<p>NCD క్లినిక్</p>
+    <img src="images/doctor7.jpg" alt="డా. నిహారిక శ్రీ">
+    <h3>డా. నిహారిక శ్రీ</h3>
+    <p><strong>విభాగం:</strong> NCD క్లినిక్</p>
+    <span class="btn cyan">అపాయింట్మెంట్ బుక్ చేయండి</span>
+</div>
+</a>
 
 </div>
 
 </div>
+</section>
 
+
+<section class="services">
+<div class="container">
+<div class="section-title">
+    <h2>వైద్యుల సంప్రదింపు సమాచారం</h2>
+    <p>ఈ పేజీ ద్వారా వైద్యుల వివరాలు మరియు అపాయింట్మెంట్ సేవలు</p>
 </div>
+<div class="service-container">
+    <a href="telugu-timings.html" class="card-link">
+        <div class="service-card">
+            <div class="service-icon blue"><i class="fa-regular fa-clock"></i></div>
+            <div class="service-content">
+                <h3>ఓపీ సమయాలు</h3>
+                <p>సోమవారం నుండి శనివారం వరకు నిర్ణీత ఓపీ వేళల్లో వైద్యులు అందుబాటులో ఉంటారు.</p>
+            </div>
+        </div>
+    </a>
+    <a href="telugu-departments.html" class="card-link">
+        <div class="service-card">
+            <div class="service-icon cyan"><i class="fa-solid fa-hospital"></i></div>
+            <div class="service-content">
+                <h3>ప్రత్యేక విభాగాలు</h3>
+                <p>ప్రతి విభాగానికి అనుభవజ్ఞులైన వైద్యులు నాణ్యమైన వైద్య సేవలు అందిస్తారు.</p>
+            </div>
+        </div>
+    </a>
+    <a href="telugu-appointment.html" class="card-link">
+        <div class="service-card">
+            <div class="service-icon green"><i class="fa-solid fa-calendar-check"></i></div>
+            <div class="service-content">
+                <h3>సులభమైన బుకింగ్</h3>
+                <p>పై ఏ వైద్యుని కార్డ్‌నైనా క్లిక్ చేసి నేరుగా అపాయింట్మెంట్ బుక్ చేసుకోవచ్చు.</p>
+            </div>
+        </div>
+    </a>
+</div>
+</div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <h2>ప్రభుత్వ ఆసుపత్రి సమాచార వ్యవస్థ</h2>
+            <p>అనుభవజ్ఞులైన వైద్యులు మరియు ఆధునిక సౌకర్యాలతో నాణ్యమైన వైద్య సేవలు.</p>
+            <hr>
+            <p class="copyright">© 2026 Government Hospital Information System. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
 
 </body>
 

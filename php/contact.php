@@ -1,36 +1,39 @@
 <?php
 
-include "db.php";
+require_once __DIR__ . "/db.php";
 
-$name=$_POST['name'];
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    header("Location: ../contact.html");
+    exit();
+}
 
-$email=$_POST['email'];
+$name = trim($_POST['name'] ?? '');
+$email = trim($_POST['email'] ?? '');
+$mobile = trim($_POST['mobile'] ?? '');
+$message = trim($_POST['message'] ?? '');
 
-$mobile=$_POST['mobile'];
+if ($name === '' || $email === '' || $mobile === '' || $message === '') {
+    echo "<script>
+    alert('Please fill all required fields.');
+    window.location='../contact.html';
+    </script>";
+    exit();
+}
 
-$message=$_POST['message'];
+$sql = "INSERT INTO contact_messages (name, email, mobile, message) VALUES ($1, $2, $3, $4)";
 
-$sql="INSERT INTO contact_messages
-(name,email,mobile,message)
+$result = pg_query_params($conn, $sql, [$name, $email, $mobile, $message]);
 
-VALUES
-
-('$name','$email','$mobile','$message')";
-
-if(mysqli_query($conn,$sql)){
-
-echo "<script>
-
-alert('Message Sent Successfully');
-
-window.location='../contact.html';
-
-</script>";
-
-}else{
-
-echo "Error";
-
+if ($result) {
+    echo "<script>
+    alert('Message Sent Successfully');
+    window.location='../contact.html';
+    </script>";
+} else {
+    echo "<script>
+    alert('Failed to send message. Please try again.');
+    window.location='../contact.html';
+    </script>";
 }
 
 ?>

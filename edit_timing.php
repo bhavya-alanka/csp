@@ -1,4 +1,3 @@
-
 <?php
 
 session_start();
@@ -19,18 +18,17 @@ if ($id <= 0) {
 }
 
 // Fetch existing timing
-$stmt = mysqli_prepare(
+$result = pg_query_params(
     $conn,
-    "SELECT * FROM timings WHERE timing_id = ?"
+    "SELECT * FROM timings WHERE timing_id = $1",
+    [$id]
 );
 
-mysqli_stmt_bind_param($stmt, "i", $id);
-mysqli_stmt_execute($stmt);
+if (!$result) {
+    die("Database query failed.");
+}
 
-$result = mysqli_stmt_get_result($stmt);
-$row = mysqli_fetch_assoc($result);
-
-mysqli_stmt_close($stmt);
+$row = pg_fetch_assoc($result);
 
 if (!$row) {
     die("Timing record not found");
@@ -53,34 +51,23 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $error = "Please fill all fields.";
     } else {
 
-        $update = mysqli_prepare(
+        $update = pg_query_params(
             $conn,
             "UPDATE timings
-             SET department = ?, doctor = ?, days = ?, timing = ?
-             WHERE timing_id = ?"
+             SET department = $1, doctor = $2, days = $3, timing = $4
+             WHERE timing_id = $5",
+            [$department, $doctor, $days, $timing, $id]
         );
 
-        mysqli_stmt_bind_param(
-            $update,
-            "ssssi",
-            $department,
-            $doctor,
-            $days,
-            $timing,
-            $id
-        );
+        if ($update) {
 
-        if (mysqli_stmt_execute($update)) {
-
-            mysqli_stmt_close($update);
-            mysqli_close($conn);
+            pg_close($conn);
 
             header("Location: manage_timings.php");
             exit();
 
         } else {
-            $error = "Update failed: " . mysqli_stmt_error($update);
-            mysqli_stmt_close($update);
+            $error = "Update failed: " . pg_last_error($conn);
         }
     }
 
@@ -112,7 +99,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #eef5ff;
+    background: linear-gradient(180deg, rgba(8,32,74,0.38) 0%, rgba(13,71,161,0.28) 50%, rgba(8,32,74,0.40) 100%), url('images/hero-bg.jpg') center center / cover no-repeat fixed; min-height: 100vh;
 }
 
 .header {
@@ -247,5 +234,5 @@ button:hover {
 </html>
 
 <?php
-mysqli_close($conn);
+pg_close($conn);
 ?>

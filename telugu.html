@@ -7,148 +7,150 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>ప్రభుత్వ ఆసుపత్రి</title>
+<title>ప్రభుత్వ ఆసుపత్రి సమాచార వ్యవస్థ</title>
 
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/responsive.css">
-
-<style>
-
-body{
-    margin:0;
-    background:#eef5ff;
-    font-family:Arial, sans-serif;
-}
-
-.header{
-    background:#1565c0;
-    color:white;
-    text-align:center;
-    padding:25px;
-}
-
-.header h1{
-    margin:0;
-    font-size:36px;
-}
-
-.header p{
-    margin-top:8px;
-    font-size:18px;
-}
-
-.container{
-    width:90%;
-    margin:40px auto;
-}
-
-.card-link{
-    text-decoration:none;
-    color:inherit;
-}
-
-.card{
-    background:white;
-    padding:25px;
-    margin-bottom:25px;
-    border-radius:15px;
-    box-shadow:0 5px 15px rgba(0,0,0,.15);
-    transition:.3s;
-    cursor:pointer;
-}
-
-.card:hover{
-    transform:translateY(-8px);
-    box-shadow:0 10px 25px rgba(0,0,0,.25);
-}
-
-.card h2{
-    color:#1565c0;
-    margin-bottom:10px;
-}
-
-.card p{
-    color:#555;
-    font-size:18px;
-}
-
-</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 </head>
 
 <body>
 
-<div class="header">
-
-<h1>ప్రభుత్వ ఆసుపత్రి సమాచార వ్యవస్థ</h1>
-
-<p>సేవ • కరుణ • ఆరోగ్యం</p>
-
+<div class="top-header">
+    <div class="container">
+        <div class="logo-section">
+            <img src="images/logo.png" alt="Logo">
+            <div class="logo-text">
+                <h1>ప్రభుత్వ ఆసుపత్రి</h1>
+                <p>సేవ • కరుణ • ఆరోగ్యం</p>
+            </div>
+        </div>
+        <div class="header-contact">
+            <div class="contact-item">
+                <i class="fa-solid fa-phone"></i>
+                <span>అత్యవసర సేవ : 108</span>
+            </div>
+            <div class="contact-item">
+                <i class="fa-regular fa-clock"></i>
+                <span>సోమ - శని : 9:00 AM - 6:00 PM</span>
+            </div>
+        </div>
+    </div>
 </div>
 
-<div class="container">
+<nav>
+    <div class="container nav-container">
+        <ul>
+            <li><a href="telugu.html" class="active">హోమ్</a></li>
+            <li><a href="telugu-doctors.html">వైద్యులు</a></li>
+            <li><a href="telugu-departments.html">విభాగాలు</a></li>
+            <li><a href="telugu-timings.html">ఓపీ సమయాలు</a></li>
+            <li><a href="telugu-appointment.html">అపాయింట్మెంట్</a></li>
+            <li><a href="index.html">English</a></li>
+        </ul>
+    </div>
+</nav>
 
-<a href="telugu-doctors.html" class="card-link">
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fa-solid fa-shield-heart"></i>
+                <span>24×7 ప్రజా ఆరోగ్య సేవల పోర్టల్</span>
+            </div>
+            <h1>ప్రభుత్వ ఆసుపత్రి సమాచార వ్యవస్థ</h1>
+            <p>మీ ఆరోగ్యమే మా ప్రాధాన్యత. వైద్యుల వివరాలు, ఓపీ సమయాలు మరియు ఆన్‌లైన్ అపాయింట్మెంట్ సేవలు.</p>
+        </div>
+    </div>
+</section>
 
-<div class="card">
+<section class="services">
+    <div class="container">
+        <div class="section-title">
+            <h2>మా సేవలు</h2>
+            <p>అన్ని ప్రధాన ఆసుపత్రి సేవలను సులభంగా పొందండి</p>
+        </div>
 
-<h2>వైద్యులు</h2>
+        <div class="service-container">
 
-<p>అన్ని వైద్యుల వివరాలు మరియు అందుబాటు సమయాలు.</p>
+            <a href="telugu-doctors.html" class="card-link">
+                <div class="service-card">
+                    <div class="service-icon blue">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>వైద్యులు</h3>
+                        <p>అన్ని వైద్యుల వివరాలు మరియు అందుబాటు సమయాలు.</p>
+                    </div>
+                </div>
+            </a>
 
-</div>
+            <a href="telugu-departments.html" class="card-link">
+                <div class="service-card">
+                    <div class="service-icon cyan">
+                        <i class="fa-solid fa-hospital"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>విభాగాలు</h3>
+                        <p>ఆసుపత్రిలోని అన్ని విభాగాల సమాచారం.</p>
+                    </div>
+                </div>
+            </a>
 
-</a>
+            <a href="telugu-timings.html" class="card-link">
+                <div class="service-card">
+                    <div class="service-icon navy">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>ఓపీ సమయాలు</h3>
+                        <p>ప్రతి విభాగం యొక్క ఓపీ సమయాలను చూడండి.</p>
+                    </div>
+                </div>
+            </a>
 
-<a href="telugu-departments.html" class="card-link">
+            <a href="telugu-appointment.html" class="card-link">
+                <div class="service-card">
+                    <div class="service-icon green">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>అపాయింట్మెంట్</h3>
+                        <p>ఆన్‌లైన్‌లో అపాయింట్మెంట్ బుక్ చేసుకోండి.</p>
+                    </div>
+                </div>
+            </a>
 
-<div class="card">
+            <a href="index.html" class="card-link">
+                <div class="service-card">
+                    <div class="service-icon red">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>English</h3>
+                        <p>ఆంగ్ల వెబ్‌సైట్‌కు తిరిగి వెళ్లండి.</p>
+                    </div>
+                </div>
+            </a>
 
-<h2>విభాగాలు</h2>
+        </div>
+    </div>
+</section>
 
-<p>ఆసుపత్రిలోని అన్ని విభాగాల సమాచారం.</p>
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <h2>ప్రభుత్వ ఆసుపత్రి సమాచార వ్యవస్థ</h2>
+            <p>అనుభవజ్ఞులైన వైద్యులు మరియు ఆధునిక సౌకర్యాలతో నాణ్యమైన వైద్య సేవలు.</p>
+            <hr>
+            <p class="copyright">© 2026 Government Hospital Information System. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
 
-</div>
-
-</a>
-
-<a href="telugu-timings.html" class="card-link">
-
-<div class="card">
-
-<h2>ఓపీ సమయాలు</h2>
-
-<p>ప్రతి విభాగం యొక్క ఓపీ సమయాలను చూడండి.</p>
-
-</div>
-
-</a>
-
-<a href="telugu-appointment.html" class="card-link">
-
-<div class="card">
-
-<h2>అపాయింట్మెంట్</h2>
-
-<p>ఆన్‌లైన్‌లో అపాయింట్మెంట్ బుక్ చేసుకోండి.</p>
-
-</div>
-
-</a>
-
-<a href="index.html" class="card-link">
-
-<div class="card">
-
-<h2>English</h2>
-
-<p>ఆంగ్ల వెబ్‌సైట్‌కు తిరిగి వెళ్లండి.</p>
-
-</div>
-
-</a>
-
-</div>
+<script src="js/script.js"></script>
 
 </body>
 

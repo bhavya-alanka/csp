@@ -40,8 +40,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 body{
     margin:0;
     font-family:Arial,sans-serif;
-    background:#eef5ff;
-}
+    }
 
 .admin-header{
     background:#1565c0;
@@ -194,7 +193,7 @@ Welcome Admin
 
 <li><a href="manage_timings.php">Timings</a></li>
 
-<li><a href="manage_appointments.php">Appointments</a></li>
+<li><a href="manage_appointment.php">Appointments</a></li>
 
 <li><a href="manage_messages.php">Messages</a></li>
 
@@ -214,7 +213,7 @@ Manage OP Timings
 
 </h2>
 
-<a href="#" class="add-btn">
+<a href="add_timing.php" class="add-btn">
 
 <i class="fa-solid fa-plus"></i>
 

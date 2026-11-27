@@ -61,7 +61,13 @@
 
 <li><a href="appointment.html">Book Appointment</a></li>
 
+<li><a href="appointment-status.html">Track Status</a></li>
+
 <li><a href="contact.html">Contact</a></li>
+
+<li><a href="admin-login.html">Admin Login</a></li>
+
+<li><a href="telugu.html">తెలుగు</a></li>
 
 </ul>
 
@@ -103,6 +109,13 @@ Check the consultation schedule of all departments.
 
 <p>Weekly consultation schedule</p>
 
+</div>
+
+<div class="filter-bar">
+    <div class="filter-input-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="timing-search" class="filter-input" placeholder="Filter OP timings by department, doctor, or day...">
+    </div>
 </div>
 
 <table class="timing-table">
@@ -213,6 +226,8 @@ Check the consultation schedule of all departments.
 
 </table>
 
+<div id="timing-empty" class="empty-filter-msg"><h3>No Matching Schedules Found</h3><p>Try searching another department or day.</p></div>
+
 </div>
 
 </section>
@@ -223,6 +238,7 @@ Check the consultation schedule of all departments.
 
 <div class="container">
 
+<a href="appointment.html" class="card-link">
 <div class="service-card">
 
 <h3><i class="fa-solid fa-circle-info"></i> Important Note</h3>
@@ -246,12 +262,53 @@ Check the consultation schedule of all departments.
 </p>
 
 </div>
+</a>
 
 </div>
 
 </section>
 
 <!--================ FOOTER ================-->
+
+
+<!--================ ABOUT THIS PAGE (INFO CARDS) ================-->
+<section class="services" style="padding-top:0;">
+<div class="container">
+<div class="section-title">
+    <h2>About OP Schedule</h2>
+    <p>Key details for planning your hospital visit</p>
+</div>
+<div class="service-container">
+    <a href="appointment.html" class="card-link">
+        <div class="service-card">
+            <div class="service-icon blue"><i class="fa-solid fa-ticket"></i></div>
+            <div class="service-content">
+                <h3>OP Registration Window</h3>
+                <p>Arrive 30 minutes prior to your department's start time to complete OP slip verification smoothly.</p>
+            </div>
+        </div>
+    </a>
+    <a href="departments.html" class="card-link">
+        <div class="service-card">
+            <div class="service-icon green"><i class="fa-solid fa-calendar-week"></i></div>
+            <div class="service-content">
+                <h3>Specialty &amp; NCD Days</h3>
+                <p>Most departments run Mon–Sat, while NCD Clinic operates Mon–Fri and Anesthesia follows surgical schedules.</p>
+            </div>
+        </div>
+    </a>
+    <a href="contact.html" class="card-link">
+        <div class="service-card">
+            <div class="service-icon red"><i class="fa-solid fa-phone-volume"></i></div>
+            <div class="service-content">
+                <h3>After-Hours Emergency</h3>
+                <p>Outside regular OP hours, Emergency &amp; Casualty services remain open 24×7. Dial 108 for ambulance help.</p>
+            </div>
+        </div>
+    </a>
+</div>
+</div>
+</section>
 
 <footer>
 

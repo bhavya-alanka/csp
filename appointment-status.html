@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Appointment Status | Government Hospital</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="top-header">
+    <div class="container">
+        <div class="logo-section">
+            <img src="images/logo.png" alt="Logo">
+            <div class="logo-text">
+                <h1>Government Hospital</h1>
+                <p>CARE • COMPASSION • SERVICE</p>
+            </div>
+        </div>
+        <div class="header-contact">
+            <div class="contact-item">
+                <i class="fa-solid fa-phone"></i>
+                <span>Emergency : 108</span>
+            </div>
+            <div class="contact-item">
+                <i class="fa-solid fa-envelope"></i>
+                <span>info@govthospital.in</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<nav>
+    <div class="container nav-container">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="doctors.html">Doctors</a></li>
+            <li><a href="departments.html">Departments</a></li>
+            <li><a href="timings.html">OP Timings</a></li>
+            <li><a href="appointment.html">Book Appointment</a></li>
+            <li><a href="appointment-status.html" class="active">Track Status</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="admin-login.html">Admin Login</a></li>
+            <li><a href="telugu.html">తెలుగు</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>TRACK APPOINTMENT STATUS</h1>
+            <p>Enter your 10-digit mobile number or Booking Reference ID (e.g., #GH-1) to view status.</p>
+        </div>
+    </div>
+</section>
+
+<section class="services">
+    <div class="container">
+        <div class="section-title">
+            <h2>Check Appointment</h2>
+            <p>Instant real-time lookup of your outpatient booking</p>
+        </div>
+
+        <form id="status-search-form" class="appointment-form" style="max-width:640px;">
+            <div class="form-group">
+                <label for="status-query">Mobile Number or Booking ID</label>
+                <input type="text" id="status-query" placeholder="e.g. 9876543210 or #GH-1" required>
+            </div>
+            <div class="form-buttons">
+                <button type="submit" class="btn blue">
+                    <i class="fa-solid fa-magnifying-glass"></i> Check Status
+                </button>
+                <a href="appointment.html" class="btn green">
+                    <i class="fa-solid fa-calendar-plus"></i> Book New Appointment
+                </a>
+            </div>
+        </form>
+
+        <div id="status-results" style="margin-top:32px;"></div>
+    </div>
+</section>
+
+
+<!--================ ABOUT THIS PAGE (INFO CARDS) ================-->
+<section class="services" style="padding-top:0;">
+<div class="container">
+<div class="section-title">
+    <h2>Understanding Your Status</h2>
+    <p>What each appointment status means for your visit</p>
+</div>
+<div class="service-container">
+    <a href="appointment.html" class="card-link">
+        <div class="service-card">
+            <div class="service-icon navy"><i class="fa-solid fa-hourglass-half"></i></div>
+            <div class="service-content">
+                <h3>Pending</h3>
+                <p>Your request is queued for hospital desk verification. Check back before your scheduled OP time.</p>
+            </div>
+        </div>
+    </a>
+    <a href="timings.html" class="card-link">
+        <div class="service-card">
+            <div class="service-icon green"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="service-content">
+                <h3>Accepted</h3>
+                <p>Your slot is confirmed. Please arrive 30 minutes early with your Booking ID and prior medical records.</p>
+            </div>
+        </div>
+    </a>
+    <a href="contact.html" class="card-link">
+        <div class="service-card">
+            <div class="service-icon red"><i class="fa-solid fa-circle-info"></i></div>
+            <div class="service-content">
+                <h3>Rejected / Reschedule</h3>
+                <p>If a doctor is unavailable for that slot, book an alternate time or contact hospital reception for help.</p>
+            </div>
+        </div>
+    </a>
+</div>
+</div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <h2>Government Hospital Information System</h2>
+            <p>Providing quality healthcare services with compassion, dedication and excellence.</p>
+            <hr>
+            <p class="copyright">© 2026 Government Hospital Information System. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script>
+const statusForm = document.getElementById("status-search-form");
+const statusInput = document.getElementById("status-query");
+const statusResults = document.getElementById("status-results");
+
+function escapeHtml(str) {
+    return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+function statusBadge(status) {
+    const s = (status || "Pending").toLowerCase();
+    let bg = "#f59e0b";
+    if (s === "accepted") bg = "#16a34a";
+    if (s === "rejected") bg = "#dc2626";
+    return `<span style="background:${bg};color:#fff;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;">${escapeHtml(status || "Pending")}</span>`;
+}
+
+async function lookupStatus(q) {
+    if (!q) return;
+    statusResults.innerHTML = `<div class="service-card"><p>Searching appointments...</p></div>`;
+    try {
+        const res = await fetch(`php/check_status.php?q=${encodeURIComponent(q)}`);
+        const data = await res.json();
+        const rows = data.appointments || [];
+        if (rows.length === 0) {
+            statusResults.innerHTML = `<div class="service-card" style="max-width:640px;margin:auto;"><h3>No Appointments Found</h3><p>No matching appointment was found for "${escapeHtml(q)}". Please verify your mobile number or Booking ID.</p></div>`;
+            return;
+        }
+        let html = `<table class="timing-table"><thead><tr><th>Booking ID</th><th>Patient</th><th>Department</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></tr></thead><tbody>`;
+        rows.forEach(r => {
+            html += `<tr>
+                <td>#GH-${escapeHtml(r.appointment_id)}</td>
+                <td>${escapeHtml(r.name)}</td>
+                <td>${escapeHtml(r.department)}</td>
+                <td>${escapeHtml(r.doctor)}</td>
+                <td>${escapeHtml(r.appointment_date)}</td>
+                <td>${escapeHtml(r.appointment_time)}</td>
+                <td>${statusBadge(r.status)}</td>
+            </tr>`;
+        });
+        html += `</tbody></table>`;
+        statusResults.innerHTML = html;
+    } catch (err) {
+        statusResults.innerHTML = `<div class="service-card" style="max-width:640px;margin:auto;"><h3>Unable to Fetch Status</h3><p>Please ensure the PHP server is running and try again.</p></div>`;
+    }
+}
+
+statusForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+    lookupStatus(statusInput.value.trim());
+});
+
+const urlQ = new URLSearchParams(window.location.search).get("q");
+if (urlQ) {
+    statusInput.value = urlQ;
+    lookupStatus(urlQ.trim());
+}
+</script>
+
+</body>
+</html>
+

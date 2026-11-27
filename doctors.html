@@ -60,9 +60,15 @@
 
 <li><a href="timings.html">OP Timings</a></li>
 
-<li><a href="appointment.html">Appointment</a></li>
+<li><a href="appointment.html">Book Appointment</a></li>
+
+<li><a href="appointment-status.html">Track Status</a></li>
 
 <li><a href="contact.html">Contact</a></li>
+
+<li><a href="admin-login.html">Admin Login</a></li>
+
+<li><a href="telugu.html">తెలుగు</a></li>
 
 </ul>
 
@@ -84,6 +90,8 @@
 
 </div>
 
+<div id="doctor-empty" class="empty-filter-msg"><h3>No Matching Doctors Found</h3><p>Try clearing your search or selecting All Departments.</p></div>
+
 </div>
 
 </section>
@@ -94,13 +102,31 @@
 
 <div class="container">
 
+<div class="filter-bar">
+    <div class="filter-input-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="doctor-search" class="filter-input" placeholder="Search doctor by name or department...">
+    </div>
+    <div class="filter-pills">
+        <button type="button" class="filter-pill active" data-dept="all">All Departments</button>
+        <button type="button" class="filter-pill" data-dept="General Medicine">General Medicine</button>
+        <button type="button" class="filter-pill" data-dept="Gynaecology">Gynaecology</button>
+        <button type="button" class="filter-pill" data-dept="General Surgery">General Surgery</button>
+        <button type="button" class="filter-pill" data-dept="Dental">Dental</button>
+        <button type="button" class="filter-pill" data-dept="Pediatrics">Pediatrics</button>
+        <button type="button" class="filter-pill" data-dept="Anesthesia">Anesthesia</button>
+        <button type="button" class="filter-pill" data-dept="NCD Clinic">NCD Clinic</button>
+    </div>
+</div>
+
 <div class="doctor-container">
 
 <!-- Doctor 1 -->
 
-<div class="doctor-card">
+<a href="appointment.html?doctor=Dr.%20Balakrishna&department=General%20Medicine" class="card-link" data-dept="General Medicine">
+<div class="doctor-card" id="dr-balakrishna">
 
-<img src="images/doctor1.jpg">
+<img src="images/doctor1.jpg" alt="Dr. Balakrishna">
 
 <h3>Dr. Balakrishna</h3>
 
@@ -108,15 +134,19 @@
 
 <p><strong>Experience:</strong> 15 Years</p>
 
-<a href="appointment.html" class="btn blue">Book Appointment</a>
+<span class="duty-badge duty-on">On Duty</span>
+
+<span class="btn blue">Book Appointment</span>
 
 </div>
+</a>
 
 <!-- Doctor 2 -->
 
-<div class="doctor-card">
+<a href="appointment.html?doctor=Dr.%20Swarajalaxmi&department=Gynaecology" class="card-link" data-dept="Gynaecology">
+<div class="doctor-card" id="dr-swarajalaxmi">
 
-<img src="images/doctor2.jpg">
+<img src="images/doctor2.jpg" alt="Dr. Swarajalaxmi">
 
 <h3>Dr. Swarajalaxmi</h3>
 
@@ -124,15 +154,19 @@
 
 <p><strong>Experience:</strong> 12 Years</p>
 
-<a href="appointment.html" class="btn green">Book Appointment</a>
+<span class="duty-badge duty-on">On Duty</span>
+
+<span class="btn green">Book Appointment</span>
 
 </div>
+</a>
 
 <!-- Doctor 3 -->
 
-<div class="doctor-card">
+<a href="appointment.html?doctor=Dr.%20Aiswaraya%20Rajalaxmi&department=General%20Surgery" class="card-link" data-dept="General Surgery">
+<div class="doctor-card" id="dr-aiswaraya-rajalaxmi">
 
-<img src="images/doctor3.jpg">
+<img src="images/doctor3.jpg" alt="Dr. Aiswaraya Rajalaxmi">
 
 <h3>Dr. Aiswaraya Rajalaxmi</h3>
 
@@ -140,15 +174,19 @@
 
 <p><strong>Experience:</strong> 10 Years</p>
 
-<a href="appointment.html" class="btn cyan">Book Appointment</a>
+<span class="duty-badge duty-on">On Duty</span>
+
+<span class="btn cyan">Book Appointment</span>
 
 </div>
+</a>
 
 <!-- Doctor 4 -->
 
-<div class="doctor-card">
+<a href="appointment.html?doctor=Dr.%20Jhansi&department=Dental" class="card-link" data-dept="Dental">
+<div class="doctor-card" id="dr-jhansi">
 
-<img src="images/doctor4.jpg">
+<img src="images/doctor4.jpg" alt="Dr. Jhansi">
 
 <h3>Dr. Jhansi</h3>
 
@@ -156,15 +194,19 @@
 
 <p><strong>Experience:</strong> 8 Years</p>
 
-<a href="appointment.html" class="btn navy">Book Appointment</a>
+<span class="duty-badge duty-on">On Duty</span>
+
+<span class="btn navy">Book Appointment</span>
 
 </div>
+</a>
 
 <!-- Doctor 5 -->
 
-<div class="doctor-card">
+<a href="appointment.html?doctor=Dr.%20Rameshnaidu&department=Pediatrics" class="card-link" data-dept="Pediatrics">
+<div class="doctor-card" id="dr-rameshnaidu">
 
-<img src="images/doctor5.jpg">
+<img src="images/doctor5.jpg" alt="Dr. Rameshnaidu">
 
 <h3>Dr. Rameshnaidu</h3>
 
@@ -172,15 +214,19 @@
 
 <p><strong>Experience:</strong> 14 Years</p>
 
-<a href="appointment.html" class="btn blue">Book Appointment</a>
+<span class="duty-badge duty-on">On Duty</span>
+
+<span class="btn blue">Book Appointment</span>
 
 </div>
+</a>
 
 <!-- Doctor 6 -->
 
-<div class="doctor-card">
+<a href="appointment.html?doctor=Dr.%20Sharath%20Chandra&department=Anesthesia" class="card-link" data-dept="Anesthesia">
+<div class="doctor-card" id="dr-sharath-chandra">
 
-<img src="images/doctor6.jpg">
+<img src="images/doctor6.jpg" alt="Dr. Sharath Chandra">
 
 <h3>Dr. Sharath Chandra</h3>
 
@@ -188,15 +234,19 @@
 
 <p><strong>Experience:</strong> 11 Years</p>
 
-<a href="appointment.html" class="btn green">Book Appointment</a>
+<span class="duty-badge duty-on">On Duty</span>
+
+<span class="btn green">Book Appointment</span>
 
 </div>
+</a>
 
 <!-- Doctor 7 -->
 
-<div class="doctor-card">
+<a href="appointment.html?doctor=Dr.%20Niharika%20Sri&department=NCD%20Clinic" class="card-link" data-dept="NCD Clinic">
+<div class="doctor-card" id="dr-niharika-sri">
 
-<img src="images/doctor7.jpg">
+<img src="images/doctor7.jpg" alt="Dr. Niharika Sri">
 
 <h3>Dr. Niharika Sri</h3>
 
@@ -204,9 +254,12 @@
 
 <p><strong>Experience:</strong> 9 Years</p>
 
-<a href="appointment.html" class="btn cyan">Book Appointment</a>
+<span class="duty-badge duty-on">On Duty</span>
+
+<span class="btn cyan">Book Appointment</span>
 
 </div>
+</a>
 
 </div>
 
@@ -215,6 +268,46 @@
 </section>
 
 <!--================ FOOTER ================-->
+
+
+<!--================ ABOUT THIS PAGE (INFO CARDS) ================-->
+<section class="services">
+<div class="container">
+<div class="section-title">
+    <h2>About Medical Specialists</h2>
+    <p>How doctor consultations and duty schedules work</p>
+</div>
+<div class="service-container">
+    <a href="timings.html" class="card-link">
+        <div class="service-card">
+            <div class="service-icon blue"><i class="fa-regular fa-clock"></i></div>
+            <div class="service-content">
+                <h3>OP Consultation Hours</h3>
+                <p>Each specialist consults during designated morning and afternoon OPD hours from Monday to Saturday.</p>
+            </div>
+        </div>
+    </a>
+    <a href="appointment.html" class="card-link">
+        <div class="service-card">
+            <div class="service-icon green"><i class="fa-solid fa-user-check"></i></div>
+            <div class="service-content">
+                <h3>Live Duty Status</h3>
+                <p>Green "On Duty" badges reflect active doctors in the system. Click any doctor card above to pre-fill booking.</p>
+            </div>
+        </div>
+    </a>
+    <a href="appointment-status.html" class="card-link">
+        <div class="service-card">
+            <div class="service-icon cyan"><i class="fa-solid fa-clipboard-check"></i></div>
+            <div class="service-content">
+                <h3>Verified Slot Approval</h3>
+                <p>Track whether your chosen doctor has confirmed your slot anytime using your mobile number or Booking ID.</p>
+            </div>
+        </div>
+    </a>
+</div>
+</div>
+</section>
 
 <footer>
 
