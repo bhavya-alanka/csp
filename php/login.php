@@ -1,11 +1,13 @@
-
 <?php
 
-session_start();
+// Start session before any output
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 require_once __DIR__ . "/db.php";
 
-// Check POST request
+// Only allow POST requests
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: ../admin-login.html");
     exit();
@@ -15,50 +17,49 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 $username = trim($_POST["username"] ?? "");
 $password = $_POST["password"] ?? "";
 
-// Check the existing admin table
+// Check if fields are empty
+if ($username === "" || $password === "") {
+    header("Location: ../admin-login.html");
+    exit();
+}
+
+// Query admin table
 $sql = "SELECT * FROM admin WHERE username = ?";
 
 $stmt = mysqli_prepare($conn, $sql);
 
 if (!$stmt) {
-    die("Query Error: " . mysqli_error($conn));
+    die("Login query failed.");
 }
 
 mysqli_stmt_bind_param($stmt, "s", $username);
-
 mysqli_stmt_execute($stmt);
 
 $result = mysqli_stmt_get_result($stmt);
-
 $row = mysqli_fetch_assoc($result);
 
-// Verify password (supports existing plain-text and hashed passwords)
+// Verify password
 if ($row && (
     password_verify($password, $row["password"]) ||
     hash_equals((string)$row["password"], $password)
 )) {
 
-    // Start secure session
+    // Regenerate session ID for security
     session_regenerate_id(true);
 
+    // Store admin session
     $_SESSION["admin"] = $row["username"];
 
     mysqli_stmt_close($stmt);
-    mysqli_close($conn);
 
-    // Redirect to dashboard
     header("Location: ../admin-dashboard.php");
     exit();
-
 }
 
-// Invalid login
+// Invalid credentials
 mysqli_stmt_close($stmt);
-mysqli_close($conn);
 
-echo "<script>
-    alert('Invalid Username or Password');
-    window.location.href = '../admin-login.html';
-</script>";
+header("Location: ../admin-login.html?error=invalid");
+exit();
 
 ?>
