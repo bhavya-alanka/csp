@@ -1,46 +1,42 @@
 <?php
 
-include "db.php";
+require_once "db.php";
 
-$name=$_POST['name'];
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    header("Location: ../appointment.html");
+    exit();
+}
 
-$age=$_POST['age'];
+$name       = $_POST['name'] ?? '';
+$age        = $_POST['age'] ?? '';
+$gender     = $_POST['gender'] ?? '';
+$mobile     = $_POST['mobile'] ?? '';
+$address    = $_POST['address'] ?? '';
+$department = $_POST['department'] ?? '';
+$doctor     = $_POST['doctor'] ?? '';
+$date       = $_POST['date'] ?? '';
+$time       = $_POST['time'] ?? '';
 
-$gender=$_POST['gender'];
+$sql = "INSERT INTO appointments
+(name, age, gender, mobile, address, department, doctor, appointment_date, appointment_time)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)";
 
-$mobile=$_POST['mobile'];
+$result = pg_query_params(
+    $conn,
+    $sql,
+    [$name, $age, $gender, $mobile, $address, $department, $doctor, $date, $time]
+);
 
-$address=$_POST['address'];
+if ($result) {
 
-$department=$_POST['department'];
+    echo "<script>
+    alert('Appointment Booked Successfully');
+    window.location='../appointment.html';
+    </script>";
 
-$doctor=$_POST['doctor'];
+} else {
 
-$date=$_POST['date'];
-
-$time=$_POST['time'];
-
-$sql="INSERT INTO appointments
-(name,age,gender,mobile,address,department,doctor,appointment_date,appointment_time)
-
-VALUES
-
-('$name','$age','$gender','$mobile','$address','$department','$doctor','$date','$time')";
-
-if(mysqli_query($conn,$sql)){
-
-echo "<script>
-
-alert('Appointment Booked Successfully');
-
-window.location='../appointment.html';
-
-</script>";
-
-}else{
-
-echo "Error";
-
+    echo "Appointment booking failed.";
 }
 
 ?>

@@ -1,14 +1,18 @@
 <?php
 
-include "db.php";
+require_once "db.php";
 
-$sql="SELECT * FROM departments";
+$sql = "SELECT * FROM departments";
 
-$result=mysqli_query($conn,$sql);
+$result = pg_query($conn, $sql);
 
-while($row=mysqli_fetch_assoc($result)){
+if (!$result) {
+    die("Failed to fetch departments.");
+}
 
-echo $row['department_name']."<br>";
+while ($row = pg_fetch_assoc($result)) {
+
+    echo htmlspecialchars($row['department_name']) . "<br>";
 
 }
 
