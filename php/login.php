@@ -6,14 +6,17 @@ if (session_status() === PHP_SESSION_NONE) {
 
 require_once __DIR__ . "/db.php";
 
+// Only allow POST requests
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: ../admin-login.html");
     exit();
 }
 
+// Get login details
 $username = trim($_POST["username"] ?? "");
 $password = $_POST["password"] ?? "";
 
+// Check empty fields
 if ($username === "" || $password === "") {
     header("Location: ../admin-login.html");
     exit();
@@ -30,6 +33,7 @@ if (!$result) {
 
 $row = pg_fetch_assoc($result);
 
+// Verify password
 if ($row && (
     password_verify($password, $row["password"]) ||
     hash_equals((string)$row["password"], $password)
@@ -43,6 +47,7 @@ if ($row && (
     exit();
 }
 
+// Invalid login
 header("Location: ../admin-login.html?error=invalid");
 exit();
 

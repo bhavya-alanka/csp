@@ -4,19 +4,17 @@ session_start();
 
 require_once __DIR__ . "/php/db.php";
 
-// Check admin login
 if (!isset($_SESSION["admin"])) {
     header("Location: admin-login.html");
     exit();
 }
 
-// Fetch OP timings
 $sql = "SELECT * FROM timings ORDER BY timing_id ASC";
 
-$result = mysqli_query($conn, $sql);
+$result = pg_query($conn, $sql);
 
 if (!$result) {
-    die("Timings Query Error: " . mysqli_error($conn));
+    die("Timings Query Error.");
 }
 
 ?>
@@ -237,7 +235,7 @@ Add Timing
     <th>Action</th>
 </tr>
 
-<?php while ($row = mysqli_fetch_assoc($result)) { ?>
+<?php while ($row = pg_fetch_assoc($result))  { ?>
 
 <tr>
 

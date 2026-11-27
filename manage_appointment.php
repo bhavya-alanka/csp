@@ -1,48 +1,49 @@
-
 <?php
 
 session_start();
 
 require_once __DIR__ . "/php/db.php";
 
-// ACCEPT OR REJECT APPOINTMENT
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['update_status'])) {
+if (!isset($_SESSION["admin"])) {
+    header("Location: admin-login.html");
+    exit();
+}
 
-    $appointment_id = (int)$_POST['appointment_id'];
-    $status = $_POST['status'];
+// Accept or reject appointment
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['update_status'])) {
 
-    // Allow only these status values
+    $appointment_id = (int)($_POST['appointment_id'] ?? 0);
+    $status = $_POST['status'] ?? '';
+
     if (in_array($status, ['Accepted', 'Rejected'], true)) {
 
-        $stmt = mysqli_prepare(
+        $sql = "UPDATE appointments
+                SET status = $1
+                WHERE appointment_id = $2";
+
+        $result = pg_query_params(
             $conn,
-            "UPDATE appointments SET status = ? WHERE appointment_id = ?"
+            $sql,
+            [$status, $appointment_id]
         );
 
-        mysqli_stmt_bind_param($stmt, "si", $status, $appointment_id);
-
-        if (mysqli_stmt_execute($stmt)) {
-
-            header("Location: manage_appointment.php");
+        if ($result) {
+            header("Location: manage_appointments.php");
             exit();
-
-        } else {
-
-            die("Status Update Error: " . mysqli_error($conn));
-
         }
 
+        die("Status update failed.");
     }
 }
 
-// FETCH APPOINTMENTS
-$result = mysqli_query(
+// Fetch appointments
+$result = pg_query(
     $conn,
     "SELECT * FROM appointments ORDER BY appointment_id DESC"
 );
 
 if (!$result) {
-    die("Query Error: " . mysqli_error($conn));
+    die("Appointment query failed.");
 }
 
 ?>
@@ -299,9 +300,9 @@ footer {
 
 <?php
 
-if (mysqli_num_rows($result) > 0) {
+if (pg_num_rows($result) > 0) {
 
-    while ($row = mysqli_fetch_assoc($result)) {
+    while ($row = pg_fetch_assoc($result)) {
 
         $current_status = $row['status'] ?? 'Pending';
 

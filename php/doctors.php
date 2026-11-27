@@ -7,7 +7,7 @@ $sql = "SELECT * FROM doctors";
 $result = pg_query($conn, $sql);
 
 if (!$result) {
-    die("Failed to fetch doctors.");
+    die("Doctors query failed.");
 }
 
 while ($row = pg_fetch_assoc($result)) {

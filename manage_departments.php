@@ -1,5 +1,20 @@
 <?php
-include 'php/db.php';
+
+session_start();
+
+require_once __DIR__ . "/php/db.php";
+
+if (!isset($_SESSION["admin"])) {
+    header("Location: admin-login.html");
+    exit();
+}
+
+$result = pg_query($conn, "SELECT * FROM departments");
+
+if (!$result) {
+    die("Database Query Error.");
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -279,7 +294,7 @@ Welcome Admin
 
 $result=mysqli_query($conn,"SELECT * FROM departments");
 
-while($row=mysqli_fetch_assoc($result))
+while($row=pg_fetch_assoc($result))
 {
 
 ?>

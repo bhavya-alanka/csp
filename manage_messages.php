@@ -1,27 +1,21 @@
-
 <?php
 
 session_start();
 
 require_once __DIR__ . "/php/db.php";
 
-// Check admin session
 if (!isset($_SESSION["admin"])) {
     header("Location: admin-login.html");
     exit();
 }
 
-// Fetch messages
-$sql = "SELECT * FROM contact_messages";
-
-$result = mysqli_query($conn, $sql);
+$result = pg_query($conn, "SELECT * FROM contact_messages");
 
 if (!$result) {
-    die("Database Query Error: " . mysqli_error($conn));
+    die("Database Query Error.");
 }
 
-?>
-
+?> 
 <!DOCTYPE html>
 <html lang="en">
 
@@ -226,9 +220,9 @@ footer {
 
         <tbody>
 
-        <?php if (mysqli_num_rows($result) > 0) { ?>
+        <?php if (pg_num_rows($result) > 0) { ?>
 
-            <?php while ($row = mysqli_fetch_assoc($result)) { ?>
+            <?php while ($row = pg_fetch_assoc($result)) { ?>
 
                 <tr>
 

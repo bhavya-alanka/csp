@@ -1,14 +1,21 @@
 <?php
 
-include "db.php";
+require_once "db.php";
 
-$sql="SELECT * FROM timings";
+$sql = "SELECT * FROM timings";
 
-$result=mysqli_query($conn,$sql);
+$result = pg_query($conn, $sql);
 
-while($row=mysqli_fetch_assoc($result)){
+if (!$result) {
+    die("Timings query failed.");
+}
 
-echo $row['department']." - ".$row['timing']."<br>";
+while ($row = pg_fetch_assoc($result)) {
+
+    echo htmlspecialchars($row['department'])
+        . " - "
+        . htmlspecialchars($row['timing'])
+        . "<br>";
 
 }
 

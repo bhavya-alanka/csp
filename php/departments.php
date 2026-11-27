@@ -7,7 +7,7 @@ $sql = "SELECT * FROM departments";
 $result = pg_query($conn, $sql);
 
 if (!$result) {
-    die("Failed to fetch departments.");
+    die("Departments query failed.");
 }
 
 while ($row = pg_fetch_assoc($result)) {
